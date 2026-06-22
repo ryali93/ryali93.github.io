@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:docs": "vite build --outDir docs",
     "preview": "vite preview --host 127.0.0.1",
     "check": "vite build"
   },

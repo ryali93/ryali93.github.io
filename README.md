@@ -48,6 +48,17 @@ Settings -> Pages -> Build and deployment -> Source: GitHub Actions
 
 Luego basta subir cambios a `main` o `master`.
 
+Si GitHub Pages queda configurado como `Deploy from a branch` con carpeta `docs/`, Pages intentara usar Jekyll sobre `docs`. Para ese modo clasico, genera y versiona el build con:
+
+```bash
+npm run build:docs
+git add docs
+git commit -m "Build static docs for GitHub Pages"
+git push
+```
+
+La opcion recomendada para este proyecto es `Source: GitHub Actions`, porque evita mantener `docs/` versionado.
+
 ## Configuración visible
 
 El archivo `site.config.toml` permite activar u ocultar secciones, páginas y acciones sin tocar React.
