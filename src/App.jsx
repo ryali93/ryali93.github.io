@@ -234,7 +234,7 @@ function useInteractiveBackground() {
 function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
   return (
     <header className="site-header" id="top">
-      <a className="brand" href="#top" aria-label="Ir al inicio">
+      <a className="brand" href="#top" aria-label={language === "es" ? "Ir al inicio" : "Go to home"}>
         <span className="brand-mark">
           {profile.logo ? (
             <img src={`${import.meta.env.BASE_URL}${profile.logo}`} alt={profile.logoAlt ?? profile.name} />
@@ -264,7 +264,12 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
           </button>
         )}
         {featureEnabled("themeToggle") && (
-          <button className="icon-button" type="button" onClick={onThemeToggle} aria-label="Cambiar tema">
+          <button
+            className="icon-button"
+            type="button"
+            onClick={onThemeToggle}
+            aria-label={language === "es" ? "Cambiar tema" : "Change theme"}
+          >
             {theme === "light" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
         )}
