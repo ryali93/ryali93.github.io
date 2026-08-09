@@ -35,16 +35,16 @@ export const mapStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
 export const copy = {
   es: {
-    profileTitle: "Investigador en geoinformática",
+    profileTitle: "Investigador · ingeniero geoespacial · docente",
     contact: "Contacto",
     languageLabel: "ENG",
     languageAria: "Cambiar a inglés",
-    heroKicker: "Datos geoespaciales · teledetección · programación",
-    heroTitle: "Investigación, análisis espacial y software geoespacial",
+    heroKicker: "Investigación · ingeniería · territorio",
+    heroTitle: "Conecto ciencia, software y decisiones sobre el territorio",
     heroSummary:
-      "Trabajo con datos geoespaciales, observación de la Tierra, programación, fotogrametría e inteligencia artificial aplicada. Me interesa desarrollar métodos reproducibles y herramientas abiertas para estudiar procesos ambientales, territoriales y urbanos.",
+      "Desarrollo investigación aplicada, productos de datos y herramientas geoespaciales. Mi experiencia reúne observación de la Tierra, programación, fotogrametría, inteligencia artificial, gestión pública y docencia.",
     heroPanelKicker: "perfil académico",
-    heroPanelTitle: "SIG · teledetección · WebGIS · ciencia abierta",
+    heroPanelTitle: "Researcher · geospatial engineer · software builder · educator",
     heroPanelCopy: "Trabajo entre métodos, datos, software y problemas territoriales.",
     buttons: {
       education: "Formación",
@@ -139,16 +139,16 @@ export const copy = {
     footer: "Perfil académico, investigación aplicada y software geoespacial."
   },
   en: {
-    profileTitle: "Researcher in geoinformatics",
+    profileTitle: "Researcher · geospatial engineer · educator",
     contact: "Contact",
     languageLabel: "ESP",
     languageAria: "Switch to Spanish",
-    heroKicker: "Geospatial data · remote sensing · programming",
-    heroTitle: "Research, spatial analysis and geospatial software",
+    heroKicker: "Research · engineering · territory",
+    heroTitle: "Connecting science, software and territorial decisions",
     heroSummary:
-      "I work with geospatial data, Earth observation, programming, photogrammetry and applied artificial intelligence. I am interested in reproducible methods and open tools for environmental, territorial and urban questions.",
+      "I develop applied research, data products and geospatial tools. My experience connects Earth observation, programming, photogrammetry, artificial intelligence, public-sector practice and teaching.",
     heroPanelKicker: "academic profile",
-    heroPanelTitle: "GIS · remote sensing · WebGIS · open science",
+    heroPanelTitle: "Researcher · geospatial engineer · software builder · educator",
     heroPanelCopy: "Work across methods, data, software and territorial problems.",
     buttons: {
       education: "Education",

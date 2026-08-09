@@ -11,6 +11,12 @@ Sitio personal y académico en React/Vite para `https://ryali93.github.io/`, enf
 - Modo claro/oscuro y selector español/inglés
 - GitHub Pages con GitHub Actions
 
+La interfaz toma como referencia estructural el enfoque de
+[`academic-homepage`](https://github.com/luost26/academic-homepage): perfil lateral,
+módulos académicos compactos y listados editoriales. El sitio mantiene su arquitectura
+React/Vite y amplía ese patrón para incluir investigación, ingeniería geoespacial,
+software, docencia, experiencia institucional y el GeoCV interactivo.
+
 ## Desarrollo local
 
 ```bash

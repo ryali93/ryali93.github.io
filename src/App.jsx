@@ -288,17 +288,91 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
   );
 }
 
-function Hero({ text }) {
+function ProfileLinkIcon({ label }) {
+  const normalized = label.toLowerCase();
+  if (normalized.includes("github")) return <Github size={15} />;
+  if (normalized.includes("linkedin")) return <Linkedin size={15} />;
+  if (normalized.includes("scholar")) return <BookOpen size={15} />;
+  if (normalized.includes("orcid")) return <Orbit size={15} />;
+  return <ArrowUpRight size={15} />;
+}
+
+function ProfileSidebar({ language, text }) {
+  const disciplines = language === "es"
+    ? [
+        { icon: Microscope, label: "Investigación aplicada" },
+        { icon: Code2, label: "Software y datos" },
+        { icon: Map, label: "Gestión territorial" },
+        { icon: GraduationCap, label: "Docencia y mentoría" }
+      ]
+    : [
+        { icon: Microscope, label: "Applied research" },
+        { icon: Code2, label: "Software and data" },
+        { icon: Map, label: "Territorial practice" },
+        { icon: GraduationCap, label: "Teaching and mentoring" }
+      ];
+
   return (
-    <section className="hero">
-      <div className="hero-copy">
-        <div className="hero-context">
-          <p className="kicker">{text.heroKicker}</p>
-          <span className="hero-location">
+    <aside className="profile-sidebar" aria-label={language === "es" ? "Perfil profesional" : "Professional profile"}>
+      <div className="profile-card">
+        <div className="profile-cover" aria-hidden="true">
+          <img src={heroImage} alt="" />
+        </div>
+        <div className="profile-card-body">
+          <img
+            className="profile-avatar"
+            src={`${import.meta.env.BASE_URL}${personalProfile.photo}`}
+            alt={language === "es" ? `Retrato de ${profile.name}` : `Portrait of ${profile.name}`}
+          />
+          <p className="profile-status">
+            <span />
+            {language === "es" ? "Disponible para colaborar" : "Open to collaboration"}
+          </p>
+          <h2>{profile.name}</h2>
+          <p className="profile-position">{text.profileTitle}</p>
+          <p className="profile-location">
             <MapPin size={14} />
             {profile.location}
-          </span>
+          </p>
+
+          <a className="profile-email" href={`mailto:${profile.email}`}>
+            <Mail size={15} />
+            {profile.email}
+          </a>
+
+          <div className="profile-socials">
+            {profile.links.map((link) => (
+              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+                <ProfileLinkIcon label={link.label} />
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
         </div>
+      </div>
+
+      <div className="profile-scope">
+        <p className="scope-title">{language === "es" ? "Perfil ampliado" : "Extended profile"}</p>
+        <ul>
+          {disciplines.map(({ icon: Icon, label }, index) => (
+            <li key={label}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <Icon size={15} />
+              <strong>{label}</strong>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  );
+}
+
+function Hero({ text }) {
+  return (
+    <section className="hero academic-intro">
+      <div className="hero-copy">
+        <p className="kicker">{text.heroKicker}</p>
+        <p className="intro-role">{text.heroPanelTitle}</p>
         <h1>{text.heroTitle}</h1>
         <p className="hero-lead">{text.heroSummary}</p>
 
@@ -326,15 +400,6 @@ function Hero({ text }) {
           ))}
         </div>
       </div>
-
-      <aside className="hero-media" aria-label="Visual geoespacial">
-        <img src={heroImage} alt="Visual de datos geoespaciales, Andes, Amazonía y capas satelitales" />
-        <div className="hero-media-panel">
-          <span>{text.heroPanelKicker}</span>
-          <strong>{text.heroPanelTitle}</strong>
-          <p>{text.heroPanelCopy}</p>
-        </div>
-      </aside>
     </section>
   );
 }
@@ -1489,17 +1554,20 @@ export default function App() {
     ) : route.name === "personal" && pageEnabled("personal") ? (
       <PersonalPage language={language} text={text} />
     ) : (
-      <>
-        {sectionEnabled("hero") && <Hero text={text} />}
-        {sectionEnabled("education") && <EducationSection text={text} language={language} />}
-        {sectionEnabled("organizations") && <OrganizationStrip />}
-        {sectionEnabled("expertise") && <ExpertiseSection text={text} language={language} />}
-        {sectionEnabled("mindmap") && <ExpertiseMindMap text={text} language={language} />}
-        {sectionEnabled("geocv") && <GeoCvSection language={language} text={text} />}
-        {sectionEnabled("projects") && <ProjectsSection text={text} language={language} />}
-        {sectionEnabled("blogPreview") && pageEnabled("blog") && <BlogPreviewSection language={language} text={text} />}
-        {sectionEnabled("publications") && <PapersSection text={text} language={language} />}
-      </>
+      <div className="home-layout">
+        <ProfileSidebar language={language} text={text} />
+        <div className="home-main">
+          {sectionEnabled("hero") && <Hero text={text} />}
+          {sectionEnabled("education") && <EducationSection text={text} language={language} />}
+          {sectionEnabled("organizations") && <OrganizationStrip />}
+          {sectionEnabled("expertise") && <ExpertiseSection text={text} language={language} />}
+          {sectionEnabled("mindmap") && <ExpertiseMindMap text={text} language={language} />}
+          {sectionEnabled("geocv") && <GeoCvSection language={language} text={text} />}
+          {sectionEnabled("projects") && <ProjectsSection text={text} language={language} />}
+          {sectionEnabled("blogPreview") && pageEnabled("blog") && <BlogPreviewSection language={language} text={text} />}
+          {sectionEnabled("publications") && <PapersSection text={text} language={language} />}
+        </div>
+      </div>
     );
 
   return (
