@@ -19,8 +19,17 @@ software, docencia, experiencia institucional y el GeoCV interactivo.
 
 ## Desarrollo local
 
+Para descargar el proyecto desde cero:
+
+```powershell
+git clone https://github.com/ryali93/ryali93.github.io.git
+cd ryali93.github.io
+npm ci
+```
+
+Para trabajar con recarga automática:
+
 ```bash
-npm install
 npm run dev
 ```
 
@@ -43,6 +52,15 @@ Si necesitas forzar la base desde PowerShell:
 ```powershell
 $env:VITE_BASE='/'; npm run build
 ```
+
+Para abrir localmente exactamente la salida estática que se publica en GitHub Pages:
+
+```powershell
+$env:VITE_BASE='/'; npm run build
+npm run preview -- --port 4173
+```
+
+La vista de producción estará en `http://127.0.0.1:4173/`.
 
 ## GitHub Pages
 
@@ -73,12 +91,12 @@ El archivo `site.config.toml` permite activar u ocultar secciones, páginas y ac
 [sections]
 hero = true
 education = true
-organizations = true
+organizations = false
 expertise = true
-mindmap = true
+mindmap = false
 geocv = true
 projects = true
-blogPreview = true
+blogPreview = false
 publications = true
 
 [pages]

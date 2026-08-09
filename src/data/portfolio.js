@@ -3,8 +3,8 @@ export const profile = {
   title: "Investigador en geoinformática y ciencia de datos espaciales",
   location: "Perú / España",
   email: "ryali93@gmail.com",
-  logo: "assets/ryali93-mark.png",
-  logoAlt: "RYALI 93",
+  logo: "assets/ryali93-wordmark.svg",
+  logoAlt: "ryali93",
   summary:
     "Trabajo con datos geoespaciales, observación de la Tierra, programación, fotogrametría e inteligencia artificial aplicada. Me interesa desarrollar métodos reproducibles y herramientas abiertas para estudiar procesos ambientales, territoriales y urbanos.",
   links: [
@@ -22,11 +22,10 @@ export const profile = {
 };
 
 export const navigation = [
-  { label: { es: "Formación", en: "Education" }, href: "#education" },
-  { label: { es: "Áreas", en: "Areas" }, href: "#expertise" },
-  { label: { es: "Trayectoria", en: "Trajectory" }, href: "#geocv" },
+  { label: { es: "Inicio", en: "Home" }, href: "#about" },
+  { label: { es: "Publicaciones", en: "Publications" }, href: "#/publications" },
+  { label: { es: "Experiencia", en: "Experience" }, href: "#geocv" },
   { label: { es: "Proyectos", en: "Projects" }, href: "#projects" },
-  { label: { es: "Publicaciones", en: "Publications" }, href: "#papers" },
   { label: { es: "Blog", en: "Blog" }, href: "#/blog" },
   { label: { es: "Personal", en: "Personal" }, href: "#/personal" }
 ];
@@ -35,14 +34,15 @@ export const mapStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
 
 export const copy = {
   es: {
-    profileTitle: "Investigador · ingeniero geoespacial · docente",
+    profileTitle: "Geoinformática · investigación · desarrollo GIS",
     contact: "Contacto",
     languageLabel: "ENG",
     languageAria: "Cambiar a inglés",
-    heroKicker: "Investigación · ingeniería · territorio",
-    heroTitle: "Conecto ciencia, software y decisiones sobre el territorio",
+    heroKicker: "Perfil",
+    heroTitle: "Acerca de mí",
     heroSummary:
-      "Desarrollo investigación aplicada, productos de datos y herramientas geoespaciales. Mi experiencia reúne observación de la Tierra, programación, fotogrametría, inteligencia artificial, gestión pública y docencia.",
+      "Soy ingeniero geógrafo, magíster en Informática e investigador en geoinformática en la Universidad de Salamanca. Mi trabajo integra observación de la Tierra, inteligencia artificial y reconstrucción 3D para estudiar riesgos, conservación y patrimonio, con énfasis en datos abiertos, software científico y métodos reproducibles. He contribuido a iniciativas como rgee y CloudSEN12 y combino investigación con docencia y desarrollo geoespacial aplicado.",
+    availability: "Abierto a colaboraciones en investigación aplicada, software científico y proyectos geoespaciales.",
     heroPanelKicker: "perfil académico",
     heroPanelTitle: "Researcher · geospatial engineer · software builder · educator",
     heroPanelCopy: "Trabajo entre métodos, datos, software y problemas territoriales.",
@@ -95,7 +95,7 @@ export const copy = {
       papers: {
         kicker: "Publicaciones",
         title: "Publicaciones",
-        copy: "Artículos, software científico y líneas de investigación que pueden ampliarse con DOI, BibTeX, datos y código."
+        copy: "Artículos, datasets, software científico y contribuciones en congresos."
       }
     },
     map: {
@@ -129,24 +129,25 @@ export const copy = {
       time: "Tiempo"
     },
     personal: {
-      kicker: "Fuera del CV",
-      title: "Perfil personal",
-      copy: "",
+      kicker: "Personal",
+      title: "Una parte más personal",
+      copy: "Las cosas que disfruto también forman parte de cómo observo, aprendo y construyo.",
       photoAlt: "Foto de Roy Yali Samaniego",
-      interestsTitle: "Intereses",
+      interestsTitle: "Cosas que disfruto",
       close: "Trabajo mejor cuando puedo combinar investigación rigurosa, curiosidad técnica y conversaciones abiertas."
     },
     footer: "Perfil académico, investigación aplicada y software geoespacial."
   },
   en: {
-    profileTitle: "Researcher · geospatial engineer · educator",
+    profileTitle: "Geoinformatics · research · GIS development",
     contact: "Contact",
     languageLabel: "ESP",
     languageAria: "Switch to Spanish",
-    heroKicker: "Research · engineering · territory",
-    heroTitle: "Connecting science, software and territorial decisions",
+    heroKicker: "Profile",
+    heroTitle: "About me",
     heroSummary:
-      "I develop applied research, data products and geospatial tools. My experience connects Earth observation, programming, photogrammetry, artificial intelligence, public-sector practice and teaching.",
+      "I am a geographical engineer, MSc in Computer Science and geoinformatics researcher at the University of Salamanca. My work brings together Earth observation, artificial intelligence and 3D reconstruction to study risk, conservation and heritage, with an emphasis on open data, scientific software and reproducible methods. I have contributed to initiatives such as rgee and CloudSEN12, combining research with teaching and applied geospatial development.",
+    availability: "Open to collaborations in applied research, scientific software and geospatial projects.",
     heroPanelKicker: "academic profile",
     heroPanelTitle: "Researcher · geospatial engineer · software builder · educator",
     heroPanelCopy: "Work across methods, data, software and territorial problems.",
@@ -199,7 +200,7 @@ export const copy = {
       papers: {
         kicker: "Publications",
         title: "Publications",
-        copy: "Articles, scientific software and research lines that can be expanded with DOI, BibTeX, data and code."
+        copy: "Articles, datasets, scientific software and conference contributions."
       }
     },
     map: {
@@ -233,11 +234,11 @@ export const copy = {
       time: "Time"
     },
     personal: {
-      kicker: "Beyond the CV",
-      title: "Personal profile",
-      copy: "",
+      kicker: "Personal",
+      title: "A more personal side",
+      copy: "The things I enjoy are also part of how I observe, learn and build.",
       photoAlt: "Photo of Roy Yali Samaniego",
-      interestsTitle: "Interests",
+      interestsTitle: "Things I enjoy",
       close: "I work best when I can combine rigorous research, technical curiosity and open conversations."
     },
     footer: "Academic profile, applied research and geospatial software."
@@ -806,45 +807,111 @@ export const projects = [
 
 export const publications = [
   {
+    venue: "Satellite Remote Sensing for Forest and Environmental Monitoring",
+    year: "2026",
+    title: "Leveraging Earth observation satellites for emergency response: Hotspot detection, burned area tracking, and beyond",
+    authors: "D. Sánchez-Jiménez, P. Andrés-Anaya, D. Cifuentes, J. R. Charco-Toboso, D. Guerrero-Sevilla, Roy Yali-Samaniego, S. Lagüela, D. González-Aguilera",
+    href: "https://doi.org/10.1016/B978-0-443-40296-8.00014-8",
+    kind: "Capítulo de libro",
+    kindEn: "Book chapter",
+    signal: "observación de la Tierra · incendios · respuesta a emergencias",
+    signalEn: "Earth observation · wildfires · emergency response"
+  },
+  {
+    venue: "Algorithms",
+    year: "2025",
+    title: "Comprehensive Forensic Tool for Crime Scene and Traffic Accident 3D Reconstruction",
+    authors: "A. Ospina-Bohórquez, E. Ruiz de Oña, Roy Yali, E. Patsiouras, K. Margariti, D. González-Aguilera",
+    href: "https://doi.org/10.3390/A18110707",
+    kind: "Artículo",
+    kindEn: "Article",
+    signal: "reconstrucción 3D · fotogrametría · análisis forense",
+    signalEn: "3D reconstruction · photogrammetry · forensics"
+  },
+  {
+    venue: "Remote Sensing",
+    year: "2025",
+    title: "Comparison of NeRF- and SfM-Based Methods for Point Cloud Reconstruction for Small-Sized Archaeological Artifacts",
+    authors: "M. Á. Maté-González, Roy Yali, J. Rodríguez-Hernández, E. González-González, J. Aguirre de Mata",
+    href: "https://doi.org/10.3390/RS17142535",
+    kind: "Artículo",
+    kindEn: "Article",
+    signal: "NeRF · SfM · patrimonio · nubes de puntos",
+    signalEn: "NeRF · SfM · heritage · point clouds"
+  },
+  {
+    venue: "Data in Brief",
+    year: "2024",
+    title: "CloudSEN12+: The largest dataset of expert-labeled pixels for cloud and cloud shadow detection in Sentinel-2",
+    authors: "C. Aybar, L. Bautista, D. Montero, et al., Roy Yali, et al.",
+    href: "https://doi.org/10.1016/J.DIB.2024.110852",
+    kind: "Data paper",
+    kindEn: "Data paper",
+    signal: "Sentinel-2 · dataset abierto · cloud masking",
+    signalEn: "Sentinel-2 · open dataset · cloud masking"
+  },
+  {
+    venue: "ISPRS Archives",
+    year: "2023",
+    title: "Tree-level fuel connectivity to assess crown wildfire potential by UAS-based photogrammetry",
+    authors: "M. Herrero-Huerta, D. Sánchez-Jiménez, et al., Roy Yali Samaniego, et al.",
+    href: "https://doi.org/10.5194/ISPRS-ARCHIVES-XLVIII-1-W2-2023-1743-2023",
+    kind: "Artículo de congreso",
+    kindEn: "Conference paper",
+    signal: "UAS · fotogrametría · incendios forestales",
+    signalEn: "UAS · photogrammetry · wildfires"
+  },
+  {
+    venue: "NeurIPS 2023 · LatinX in AI",
+    year: "2023",
+    title: "Assessment of Semantic Segmentation Models for Landslide Monitoring Using Satellite Imagery in Peruvian Andes",
+    authors: "Roy Yali, Pablo Fonseca, César A. Beltrán Castañón",
+    href: "https://nips.cc/virtual/2023/80091",
+    kind: "Workshop paper",
+    kindEn: "Workshop paper",
+    signal: "segmentación semántica · deslizamientos · Andes peruanos",
+    signalEn: "semantic segmentation · landslides · Peruvian Andes"
+  },
+  {
     venue: "Scientific Data",
     year: "2022",
     title: "CloudSEN12, a global dataset for semantic understanding of cloud and cloud shadow in Sentinel-2",
-    href: "https://www.nature.com/articles/s41597-022-01878-2",
+    authors: "C. Aybar, L. Ysuhuaylas, J. Loja, et al., Roy Yali, et al.",
+    href: "https://doi.org/10.1038/S41597-022-01878-2",
+    kind: "Data paper",
+    kindEn: "Data paper",
     signal: "IA aplicada · EO · dataset abierto",
     signalEn: "Applied AI · EO · open dataset"
+  },
+  {
+    venue: "LACCEI",
+    year: "2021",
+    title: "Data mining applied to the selection of hydroelectric projects in the Jequetepeque-Zaña basin, Peru",
+    authors: "L. Castillo, Roy Yali, J. Cabrera",
+    href: "https://doi.org/10.18687/LACCEI2021.1.1.198",
+    kind: "Artículo de congreso",
+    kindEn: "Conference paper",
+    signal: "minería de datos · hidroelectricidad · análisis territorial",
+    signalEn: "data mining · hydropower · territorial analysis"
   },
   {
     venue: "Journal of Open Source Software",
     year: "2020",
     title: "rgee: An R package for interacting with Google Earth Engine",
-    href: "https://joss.theoj.org/papers/10.21105/joss.02272",
-    signal: "software científico · open source",
-    signalEn: "scientific software · open source"
-  },
-  {
-    venue: "Remote Sensing",
-    year: "2025",
-    title: "Comparison of NeRF- and SfM-Based Methods for Point Cloud Reconstruction",
-    href: "https://www.mdpi.com/journal/remotesensing",
-    signal: "3D · fotogrametría · visión computacional",
-    signalEn: "3D · photogrammetry · computer vision"
-  },
-  {
-    venue: "Research track",
-    year: "en curso",
-    yearEn: "ongoing",
-    title: "Semantic segmentation for landslide monitoring using satellite imagery",
-    href: "#expertise",
-    signal: "IA aplicada · riesgos naturales",
-    signalEn: "applied AI · natural hazards"
+    authors: "C. Aybar, Q. Wu, L. Bautista, Roy Yali, A. Barja",
+    href: "https://doi.org/10.21105/JOSS.02272",
+    kind: "Software paper",
+    kindEn: "Software paper",
+    signal: "software científico · R · Google Earth Engine",
+    signalEn: "scientific software · R · Google Earth Engine"
   }
 ];
 
 export const personalProfile = {
   photo: "assets/profile-photo.jpg",
   intro: {
-    es: "Además de la parte académica, me interesa reservar un espacio más personal: campo, mapas, lectura técnica, fotografía, programación y conversaciones sobre cómo se construye conocimiento con datos.",
-    en: "Beyond the academic profile, I want to keep a more personal space: fieldwork, maps, technical reading, photography, programming and conversations about how knowledge is built with data."
+    es: "Me interesan los recorridos lentos, observar cómo cambia un paisaje y los proyectos que mezclan curiosidad, técnica y atención al lugar. Entre mapas, fotografía, código y objetos construidos, encuentro otras maneras de entender el territorio y contar lo que veo.",
+    en: "I enjoy slow journeys, observing how landscapes change, and projects that combine curiosity, technique and attention to place. Through maps, photography, code and physical objects, I find other ways to understand territory and communicate what I see."
   },
   facts: [
     {
@@ -852,25 +919,45 @@ export const personalProfile = {
       value: { es: "Ávila, España / Perú", en: "Avila, Spain / Peru" }
     },
     {
-      label: { es: "Perfil", en: "Profile" },
+      label: { es: "En movimiento", en: "In motion" },
       value: {
-        es: "PhD(c), geoinformática, ciencia de datos espaciales y fotogrametría",
-        en: "PhD(c), geoinformatics, spatial data science and photogrammetry"
+        es: "Bicicleta, caminatas y viajes sin prisa",
+        en: "Cycling, walking and unhurried travel"
       }
     },
     {
-      label: { es: "Trabajo", en: "Work" },
+      label: { es: "Con las manos", en: "Making" },
       value: {
-        es: "Observación de la Tierra, SIG, WebGIS, IA aplicada, NeRF y Gaussian Splatting",
-        en: "Earth observation, GIS, WebGIS, applied AI, NeRF and Gaussian Splatting"
+        es: "Fotografía, prototipos e impresión 3D",
+        en: "Photography, prototypes and 3D printing"
       }
     },
     {
-      label: { es: "Docencia", en: "Teaching" },
+      label: { es: "Curiosidad", en: "Curiosity" },
       value: {
-        es: "Más de una década programando y compartiendo métodos reproducibles",
-        en: "More than a decade programming and sharing reproducible methods"
+        es: "Mapas, papers, software abierto y cultura técnica",
+        en: "Maps, papers, open software and technical culture"
       }
+    }
+  ],
+  quotes: [
+    {
+      text: {
+        es: "No puedes conectar los puntos mirando hacia adelante; solo puedes conectarlos mirando hacia atrás.",
+        en: "You can’t connect the dots looking forward. You can only connect them looking backwards."
+      },
+      author: "Steve Jobs",
+      source: { es: "Discurso de Stanford, 2005", en: "Stanford Commencement, 2005" },
+      href: "https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says"
+    },
+    {
+      text: {
+        es: "Si he logrado ver más lejos, ha sido porque he subido a hombros de gigantes.",
+        en: "If I have seen further, it is by standing on the shoulders of Giants."
+      },
+      author: "Isaac Newton",
+      source: { es: "Carta a Robert Hooke, 1676", en: "Letter to Robert Hooke, 1676" },
+      href: "https://newtonproject.ox.ac.uk/view/texts/normalized/OTHE00018"
     }
   ],
   interests: [

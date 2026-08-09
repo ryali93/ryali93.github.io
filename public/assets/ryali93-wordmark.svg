@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-labelledby="title desc">
+  <title id="title">ryali93 — opción Axis</title>
+  <desc id="desc">Wordmark geométrico y directo de ryali93</desc>
+  <g fill="none" fill-rule="evenodd">
+    <text
+      x="3"
+      y="50"
+      fill="#171b1f"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="47"
+      font-weight="800"
+      letter-spacing="-3.2"
+    >ryali</text>
+    <path d="M151 13V57" stroke="#171b1f" stroke-width="1.5"/>
+    <text
+      x="169"
+      y="46"
+      fill="#526777"
+      font-family="'Source Code Pro', Consolas, monospace"
+      font-size="25"
+      font-weight="600"
+      letter-spacing="1.5"
+    >93</text>
+    <circle cx="246" cy="18" r="4" fill="#171b1f"/>
+  </g>
+</svg>

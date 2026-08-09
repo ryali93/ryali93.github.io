@@ -1,12 +1,12 @@
 [sections]
 hero = true
 education = true
-organizations = true
+organizations = false
 expertise = true
-mindmap = true
+mindmap = false
 geocv = true
 projects = true
-blogPreview = true
+blogPreview = false
 publications = true
 
 [pages]

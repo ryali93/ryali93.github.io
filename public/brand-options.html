@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opciones de identidad · ryali93</title>
+    <style>
+      :root {
+        color: #20252b;
+        background: #eceeec;
+        font-family: Lato, Arial, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 48px 24px 72px; }
+      main { width: min(1080px, 100%); margin: 0 auto; }
+      header { max-width: 680px; margin-bottom: 34px; }
+      h1 { margin: 0 0 10px; font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.6rem); }
+      header p { margin: 0; color: #667078; line-height: 1.65; }
+      .options { display: grid; gap: 18px; }
+      article { overflow: hidden; border: 1px solid rgba(20, 26, 31, .13); border-radius: 10px; background: #fff; box-shadow: 0 3px 14px rgba(15, 20, 25, .06); }
+      .option-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 15px 18px; border-bottom: 1px solid rgba(20, 26, 31, .1); }
+      .option-head h2 { margin: 0; font-family: Georgia, serif; font-size: 1.05rem; }
+      .option-head span { color: #7c858b; font-family: Consolas, monospace; font-size: .7rem; }
+      .samples { display: grid; grid-template-columns: 1fr 1fr; }
+      .sample { min-height: 148px; display: grid; place-items: center; padding: 28px; }
+      .sample img { width: min(260px, 78%); height: auto; }
+      .sample.light { background: #f7f7f4; }
+      .sample.dark { background: #151719; }
+      .sample.dark img { filter: grayscale(1) brightness(0) invert(1); opacity: .92; }
+      @media (max-width: 640px) {
+        body { padding: 28px 14px 48px; }
+        .samples { grid-template-columns: 1fr; }
+        .sample { min-height: 120px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Identidad ryali93</h1>
+        <p>Cuatro direcciones deliberadamente distintas, comparadas con el mismo tratamiento usado por la cabecera en tema claro y oscuro.</p>
+      </header>
+
+      <section class="options" aria-label="Opciones de wordmark">
+        <article>
+          <div class="option-head"><h2>01 · Axis</h2><span>geométrica / directa</span></div>
+          <div class="samples">
+            <div class="sample light"><img src="assets/brand-options/ryali93-axis.svg" alt="Opción Axis sobre fondo claro" /></div>
+            <div class="sample dark"><img src="assets/brand-options/ryali93-axis.svg" alt="Opción Axis sobre fondo oscuro" /></div>
+          </div>
+        </article>
+
+        <article>
+          <div class="option-head"><h2>02 · Ledger</h2><span>editorial / académica</span></div>
+          <div class="samples">
+            <div class="sample light"><img src="assets/brand-options/ryali93-ledger.svg" alt="Opción Ledger sobre fondo claro" /></div>
+            <div class="sample dark"><img src="assets/brand-options/ryali93-ledger.svg" alt="Opción Ledger sobre fondo oscuro" /></div>
+          </div>
+        </article>
+
+        <article>
+          <div class="option-head"><h2>03 · Grid</h2><span>técnica / monoespaciada</span></div>
+          <div class="samples">
+            <div class="sample light"><img src="assets/brand-options/ryali93-grid.svg" alt="Opción Grid sobre fondo claro" /></div>
+            <div class="sample dark"><img src="assets/brand-options/ryali93-grid.svg" alt="Opción Grid sobre fondo oscuro" /></div>
+          </div>
+        </article>
+
+        <article>
+          <div class="option-head"><h2>04 · Field</h2><span>compacta / cartográfica</span></div>
+          <div class="samples">
+            <div class="sample light"><img src="assets/brand-options/ryali93-field.svg" alt="Opción Field sobre fondo claro" /></div>
+            <div class="sample dark"><img src="assets/brand-options/ryali93-field.svg" alt="Opción Field sobre fondo oscuro" /></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

@@ -53,7 +53,6 @@ import {
 import { blogPosts, findBlogPost } from "./data/blog.js";
 import { siteConfig } from "./data/siteConfig.js";
 
-const heroImage = `${import.meta.env.BASE_URL}assets/geospatial-hero.png`;
 const layerColors = {
   public: "#7fb3d5",
   research: "#58c4a6",
@@ -83,10 +82,6 @@ function activityTitle(activity, language) {
   return language === "en" ? activity.titleEn ?? activity.title : activity.title;
 }
 
-function activityShort(activity, language) {
-  return language === "en" ? activity.shortEn ?? activity.short : activity.short;
-}
-
 function activityContributions(activity, language) {
   return language === "en" ? activity.contributionsEn ?? activity.contributions : activity.contributions;
 }
@@ -96,6 +91,7 @@ function routeFromHash(hash) {
     return { name: "blog-detail", slug: decodeURIComponent(hash.replace("#/blog/", "")) };
   }
   if (hash.startsWith("#/blog")) return { name: "blog" };
+  if (hash.startsWith("#/publications")) return { name: "publications" };
   if (hash.startsWith("#/personal")) return { name: "personal" };
   return { name: "home" };
 }
@@ -126,7 +122,7 @@ function visibleNavigation() {
     if (item.href === "#expertise") return sectionEnabled("expertise");
     if (item.href === "#geocv") return sectionEnabled("geocv");
     if (item.href === "#projects") return sectionEnabled("projects");
-    if (item.href === "#papers") return sectionEnabled("publications");
+    if (item.href === "#/publications") return sectionEnabled("publications");
     if (item.href === "#/blog") return pageEnabled("blog");
     if (item.href === "#/personal") return pageEnabled("personal");
     return true;
@@ -221,17 +217,11 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
   return (
     <header className="site-header" id="top">
       <a className="brand" href="#top" aria-label={language === "es" ? "Ir al inicio" : "Go to home"}>
-        <span className="brand-mark">
-          {profile.logo ? (
-            <img src={`${import.meta.env.BASE_URL}${profile.logo}`} alt={profile.logoAlt ?? profile.name} />
-          ) : (
-            "RY"
-          )}
-        </span>
-        <span>
-          <strong>{profile.name}</strong>
-          <small>{text.profileTitle}</small>
-        </span>
+        <img
+          className="brand-wordmark"
+          src={`${import.meta.env.BASE_URL}${profile.logo}`}
+          alt={profile.logoAlt ?? profile.name}
+        />
       </a>
 
       <nav
@@ -298,37 +288,16 @@ function ProfileLinkIcon({ label }) {
 }
 
 function ProfileSidebar({ language, text }) {
-  const disciplines = language === "es"
-    ? [
-        { icon: Microscope, label: "Investigación aplicada" },
-        { icon: Code2, label: "Software y datos" },
-        { icon: Map, label: "Gestión territorial" },
-        { icon: GraduationCap, label: "Docencia y mentoría" }
-      ]
-    : [
-        { icon: Microscope, label: "Applied research" },
-        { icon: Code2, label: "Software and data" },
-        { icon: Map, label: "Territorial practice" },
-        { icon: GraduationCap, label: "Teaching and mentoring" }
-      ];
-
   return (
     <aside className="profile-sidebar" aria-label={language === "es" ? "Perfil profesional" : "Professional profile"}>
       <div className="profile-card">
-        <div className="profile-cover" aria-hidden="true">
-          <img src={heroImage} alt="" />
-        </div>
+        <img
+          className="profile-portrait"
+          src={`${import.meta.env.BASE_URL}${personalProfile.photo}`}
+          alt={language === "es" ? `Retrato de ${profile.name}` : `Portrait of ${profile.name}`}
+        />
         <div className="profile-card-body">
-          <img
-            className="profile-avatar"
-            src={`${import.meta.env.BASE_URL}${personalProfile.photo}`}
-            alt={language === "es" ? `Retrato de ${profile.name}` : `Portrait of ${profile.name}`}
-          />
-          <p className="profile-status">
-            <span />
-            {language === "es" ? "Disponible para colaborar" : "Open to collaboration"}
-          </p>
-          <h2>{profile.name}</h2>
+          <h1>{profile.name}</h1>
           <p className="profile-position">{text.profileTitle}</p>
           <p className="profile-location">
             <MapPin size={14} />
@@ -350,55 +319,21 @@ function ProfileSidebar({ language, text }) {
           </div>
         </div>
       </div>
-
-      <div className="profile-scope">
-        <p className="scope-title">{language === "es" ? "Perfil ampliado" : "Extended profile"}</p>
-        <ul>
-          {disciplines.map(({ icon: Icon, label }, index) => (
-            <li key={label}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <Icon size={15} />
-              <strong>{label}</strong>
-            </li>
-          ))}
-        </ul>
-      </div>
     </aside>
   );
 }
 
 function Hero({ text }) {
   return (
-    <section className="hero academic-intro">
-      <div className="hero-copy">
-        <p className="kicker">{text.heroKicker}</p>
-        <p className="intro-role">{text.heroPanelTitle}</p>
-        <h1>{text.heroTitle}</h1>
-        <p className="hero-lead">{text.heroSummary}</p>
-
-        <div className="hero-actions">
-          <a className="button primary" href="#geocv">
-            <Orbit size={17} />
-            {text.buttons.trajectory}
-          </a>
-          <a className="button secondary" href="#education">
-            <GraduationCap size={17} />
-            {text.buttons.education}
-          </a>
-          <a className="button subtle" href="https://github.com/ryali93">
-            <Github size={17} />
-            {text.buttons.code}
-          </a>
-        </div>
-
-        <div className="metric-strip" aria-label={text.sections.education.kicker}>
-          {text.metrics.map((metric) => (
-            <div key={metric.label}>
-              <strong>{metric.value}</strong>
-              <span>{metric.label}</span>
-            </div>
-          ))}
-        </div>
+    <section className="section about-section" id="about">
+      <p className="kicker">{text.heroKicker}</p>
+      <h2>{text.heroTitle}</h2>
+      <p className="about-copy">{text.heroSummary}</p>
+      <p className="about-status">{text.availability}</p>
+      <div className="about-links">
+        <a href="#/publications">{text.sections.papers.title}</a>
+        <a href="#geocv">{text.sections.geocv.title}</a>
+        <a href={`mailto:${profile.email}`}>{text.contact}</a>
       </div>
     </section>
   );
@@ -676,10 +611,13 @@ function GeoCvMap({ activities, active, onSelect, language, text }) {
         center: [-56, 2],
         zoom: 1.45,
         pitch: 0,
-        bearing: -10,
+        bearing: 0,
+        dragRotate: false,
         projection: { type: "globe" },
         attributionControl: false
       });
+
+      map.touchZoomRotate.disableRotation();
 
       mapRef.current = map;
       popupRef.current = new maplibregl.Popup({
@@ -817,6 +755,8 @@ function GeoCvMap({ activities, active, onSelect, language, text }) {
       map.flyTo({
         center: coordinates,
         zoom: active.zoom ?? (Math.abs(active.coordinates[0]) < 1 && Math.abs(active.coordinates[1]) < 1 ? 1.8 : 3.7),
+        bearing: 0,
+        pitch: 0,
         speed: 0.75,
         curve: 1.4,
         essential: true
@@ -995,20 +935,21 @@ function MarkdownContent({ source }) {
 }
 
 function GeoCvSection({ language, text }) {
+  const orderedActivities = useMemo(() => [...geocvActivities].reverse(), []);
   const [layer, setLayer] = useState("all");
-  const [activeId, setActiveId] = useState(geocvActivities[0].id);
+  const [activeId, setActiveId] = useState(orderedActivities[0].id);
 
   const filtered = useMemo(
-    () => (layer === "all" ? geocvActivities : geocvActivities.filter((item) => item.layer === layer)),
-    [layer]
+    () => (layer === "all" ? orderedActivities : orderedActivities.filter((item) => item.layer === layer)),
+    [layer, orderedActivities]
   );
-  const active = filtered.find((item) => item.id === activeId) ?? filtered[0] ?? geocvActivities[0];
+  const active = filtered.find((item) => item.id === activeId) ?? filtered[0] ?? orderedActivities[0];
 
   function changeLayer(nextLayer) {
     setLayer(nextLayer);
-    const nextActivities = nextLayer === "all" ? geocvActivities : geocvActivities.filter((item) => item.layer === nextLayer);
+    const nextActivities = nextLayer === "all" ? orderedActivities : orderedActivities.filter((item) => item.layer === nextLayer);
     if (!nextActivities.some((item) => item.id === activeId)) {
-      setActiveId(nextActivities[0]?.id ?? geocvActivities[0].id);
+      setActiveId(nextActivities[0]?.id ?? orderedActivities[0].id);
     }
   }
 
@@ -1044,7 +985,6 @@ function GeoCvSection({ language, text }) {
                 <ActivityLogo activity={activity} />
                 <span>{activity.period} · {activity.place}</span>
                 <strong>{activityTitle(activity, language)}</strong>
-                <p>{activityShort(activity, language)}</p>
               </button>
             ))}
           </div>
@@ -1153,38 +1093,42 @@ function BlogPostCard({ post, language, text, compact = false }) {
           </div>
         )} */}
 
-        <div className="blog-info-grid">
-          <div>
-            <span>{text.blog.audience}</span>
-            <strong>{pick(post.audience, language)}</strong>
-          </div>
-          <div>
-            <span>{text.blog.materials}</span>
+        {!compact && (
+          <>
+            <div className="blog-info-grid">
+              <div>
+                <span>{text.blog.audience}</span>
+                <strong>{pick(post.audience, language)}</strong>
+              </div>
+              <div>
+                <span>{text.blog.materials}</span>
+                <div className="tag-row">
+                  {(post.materials ?? []).map((item) => (
+                    <span key={pick(item.label, language)}>{pick(item.label, language)}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <div className="tag-row">
-              {(post.materials ?? []).map((item) => (
-                <span key={pick(item.label, language)}>{pick(item.label, language)}</span>
+              {post.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
               ))}
             </div>
-          </div>
-        </div>
-
-        <div className="tag-row">
-          {post.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
+          </>
+        )}
 
         <div className="blog-actions">
           <a href={detailHref}>
             <BookOpen size={15} />
             {text.blog.readMore}
           </a>
-          {links.map((link) => (
-            <a key={link.href} href={link.href}>
-              {pick(link.label, language)}
-              <ArrowUpRight size={14} />
-            </a>
-          ))}
+          {!compact && links.map((link) => (
+              <a key={link.href} href={link.href}>
+                {pick(link.label, language)}
+                <ArrowUpRight size={14} />
+              </a>
+            ))}
           {!compact && featureEnabled("linkedinShare") && (
             <a href={shareHref}>
               <Linkedin size={15} />
@@ -1197,32 +1141,13 @@ function BlogPostCard({ post, language, text, compact = false }) {
   );
 }
 
-function BlogPreviewSection({ language, text }) {
-  const previewLimit = Number(siteConfig.content?.blogPreviewLimit ?? 3);
-
-  return (
-    <section className="section blog-preview-section" id="blog-preview">
-      <SectionHeading kicker={text.blog.previewKicker} title={text.blog.previewTitle}>
-        {text.blog.previewCopy}
-      </SectionHeading>
-
-      <div className="blog-grid preview">
-        {blogPosts.slice(0, previewLimit).map((post) => (
-          <BlogPostCard key={post.id} post={post} language={language} text={text} compact />
-        ))}
-      </div>
-
-      <div className="section-actions">
-        <a className="button primary" href="#/blog">
-          <BookOpen size={17} />
-          {text.blog.openBlog}
-        </a>
-      </div>
-    </section>
-  );
-}
-
 function BlogPage({ language, text }) {
+  const postsByYear = blogPosts.reduce((groups, post) => {
+    const year = String(post.date ?? "").slice(0, 4) || "—";
+    groups[year] = [...(groups[year] ?? []), post];
+    return groups;
+  }, {});
+
   return (
     <section className="section subpage notes-section" id="blog">
       <a className="back-link" href="#top">
@@ -1233,10 +1158,24 @@ function BlogPage({ language, text }) {
         {text.sections.notes.copy}
       </SectionHeading>
 
-      <div className="blog-list">
-        {blogPosts.map((post) => (
-          <BlogPostCard key={post.id} post={post} language={language} text={text} />
-        ))}
+      <div className="blog-page-layout">
+        <div className="blog-year-groups">
+          {Object.entries(postsByYear).map(([year, posts]) => (
+            <section className="blog-year-section" id={`blog-year-${year}`} key={year}>
+              <h2>{year}</h2>
+              <div className="blog-year-card">
+                {posts.map((post) => (
+                  <BlogPostCard key={post.id} post={post} language={language} text={text} compact />
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+        <aside className="blog-year-nav" aria-label={language === "en" ? "Years" : "Años"}>
+          {Object.keys(postsByYear).map((year) => (
+            <a key={year} href={`#blog-year-${year}`}>{year}</a>
+          ))}
+        </aside>
       </div>
     </section>
   );
@@ -1370,6 +1309,8 @@ function PersonalPhoto({ text }) {
 }
 
 function PersonalPage({ language, text }) {
+  const interestIcons = [Map, Camera, BookOpen, Heart, Boxes];
+
   return (
     <section className="section subpage personal-page" id="personal">
       <a className="back-link" href="#top">
@@ -1377,54 +1318,68 @@ function PersonalPage({ language, text }) {
         {language === "en" ? "Home" : "Inicio"}
       </a>
 
-      <div className="personal-layout">
-        <div>
+      <div className="personal-intro-layout">
+        <div className="personal-intro-copy">
           <p className="kicker">{text.personal.kicker}</p>
           <h1>{text.personal.title}</h1>
-          <p className="hero-lead">{text.personal.copy}</p>
+          <p className="personal-lead">{text.personal.copy}</p>
           <p>{pick(personalProfile.intro, language)}</p>
-          {(personalProfile.facts ?? []).length > 0 && (
-            <div className="personal-facts">
-              {personalProfile.facts.map((fact) => (
-                <div key={pick(fact.label, language)}>
-                  <span>{pick(fact.label, language)}</span>
-                  <strong>{pick(fact.value, language)}</strong>
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="personal-links">
-            {featureEnabled("contactButton") && (
-              <a className="button secondary" href="mailto:ryali93@gmail.com">
-                <Mail size={16} />
-                {text.contact}
-              </a>
-            )}
-            <a className="button subtle" href="https://www.linkedin.com/in/ryali93/">
-              <Linkedin size={16} />
-              LinkedIn
-            </a>
+
+          <div className="personal-facts">
+            {personalProfile.facts.map((fact) => (
+              <div key={pick(fact.label, language)}>
+                <span>{pick(fact.label, language)}</span>
+                <strong>{pick(fact.value, language)}</strong>
+              </div>
+            ))}
           </div>
         </div>
-        <PersonalPhoto text={text} />
+
+        <figure className="personal-portrait-frame">
+          <PersonalPhoto text={text} />
+          <figcaption>{language === "en" ? "Between Peru and Spain." : "Entre Perú y España."}</figcaption>
+        </figure>
       </div>
 
-      <div className="personal-interests">
-        <div className="section-heading compact">
-          <div>
-            <p className="kicker">{language === "en" ? "Interests" : "Intereses"}</p>
-            <h2>{text.personal.interestsTitle}</h2>
-          </div>
-        </div>
-        <div className="interest-grid">
-          {personalProfile.interests.map((item) => (
-            <article key={pick(item.title, language)} className="interest-card">
-              <div className="card-icon"><Heart size={20} /></div>
-              <h3>{pick(item.title, language)}</h3>
-              <p>{pick(item.text, language)}</p>
-            </article>
+      <section className="personal-principles" aria-label={language === "en" ? "Ideas I keep close" : "Ideas que me acompañan"}>
+        <p className="kicker">{language === "en" ? "Two ideas" : "Dos ideas"}</p>
+        <div className="personal-quote-grid">
+          {personalProfile.quotes.map((quote) => (
+            <blockquote key={quote.author} className="personal-quote">
+              <p>“{pick(quote.text, language)}”</p>
+              <footer>
+                <strong>{quote.author}</strong>
+                <a href={quote.href} target="_blank" rel="noreferrer">
+                  {pick(quote.source, language)} <ArrowUpRight size={12} />
+                </a>
+              </footer>
+            </blockquote>
           ))}
         </div>
+      </section>
+
+      <div className="personal-interests">
+        <SectionHeading
+          kicker={language === "en" ? "Interests" : "Intereses"}
+          title={text.personal.interestsTitle}
+        />
+
+        <div className="personal-interest-list">
+          {personalProfile.interests.map((item, index) => {
+            const Icon = interestIcons[index] ?? Heart;
+            return (
+              <article key={pick(item.title, language)} className="personal-interest-row">
+                <span className="personal-interest-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="personal-interest-icon"><Icon size={18} /></div>
+                <div className="personal-interest-body">
+                  <h2>{pick(item.title, language)}</h2>
+                  <p>{pick(item.text, language)}</p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
         <p className="personal-close">{text.personal.close}</p>
       </div>
     </section>
@@ -1472,7 +1427,6 @@ function ProjectsSection({ text, language }) {
               </div>
               <h3>{project.title}</h3>
               <p>{field(project, "summary", language)}</p>
-              <strong>{field(project, "note", language)}</strong>
               <div className="link-row">
                 {project.links.map((link) => (
                   <a key={link.href} href={link.href}>
@@ -1489,22 +1443,41 @@ function ProjectsSection({ text, language }) {
   );
 }
 
-function PapersSection({ text, language }) {
+function PapersPage({ text, language }) {
   return (
-    <section className="section" id="papers">
+    <section className="section subpage publications-page" id="papers">
+      <a className="back-link" href="#top">
+        <Home size={15} />
+        {language === "en" ? "Home" : "Inicio"}
+      </a>
       <SectionHeading kicker={text.sections.papers.kicker} title={text.sections.papers.title}>
         {text.sections.papers.copy}
       </SectionHeading>
 
       <div className="paper-list">
         {publications.map((paper) => (
-          <a key={paper.title} className="paper-row" href={paper.href}>
-            <span>{paper.venue} · {field(paper, "year", language)}</span>
-            <strong>{paper.title}</strong>
-            <em>{field(paper, "signal", language)}</em>
-            <BookOpen size={18} />
-          </a>
+          <article key={paper.title} className="paper-row">
+            <time>{field(paper, "year", language)}</time>
+            <div className="paper-copy">
+              <h3><a href={paper.href}>{paper.title}</a></h3>
+              <p className="paper-authors">{paper.authors}</p>
+              <p className="paper-venue"><em>{paper.venue}</em> · {field(paper, "kind", language)}</p>
+              <p className="paper-signal">{field(paper, "signal", language)}</p>
+            </div>
+            <a className="paper-link" href={paper.href} aria-label={paper.title}>
+              <ArrowUpRight size={17} />
+            </a>
+          </article>
         ))}
+      </div>
+
+      <div className="publication-profiles">
+        <a href="https://scholar.google.es/citations?user=B-f-sv4AAAAJ&hl=es">
+          Google Scholar <ArrowUpRight size={14} />
+        </a>
+        <a href="https://orcid.org/0000-0003-4542-3755">
+          ORCID <ArrowUpRight size={14} />
+        </a>
       </div>
     </section>
   );
@@ -1551,6 +1524,8 @@ export default function App() {
       <BlogPage language={language} text={text} />
     ) : route.name === "blog-detail" && pageEnabled("blog") ? (
       <BlogPostDetailPage post={findBlogPost(route.slug)} language={language} text={text} />
+    ) : route.name === "publications" && sectionEnabled("publications") ? (
+      <PapersPage language={language} text={text} />
     ) : route.name === "personal" && pageEnabled("personal") ? (
       <PersonalPage language={language} text={text} />
     ) : (
@@ -1558,14 +1533,12 @@ export default function App() {
         <ProfileSidebar language={language} text={text} />
         <div className="home-main">
           {sectionEnabled("hero") && <Hero text={text} />}
-          {sectionEnabled("education") && <EducationSection text={text} language={language} />}
-          {sectionEnabled("organizations") && <OrganizationStrip />}
-          {sectionEnabled("expertise") && <ExpertiseSection text={text} language={language} />}
-          {sectionEnabled("mindmap") && <ExpertiseMindMap text={text} language={language} />}
           {sectionEnabled("geocv") && <GeoCvSection language={language} text={text} />}
           {sectionEnabled("projects") && <ProjectsSection text={text} language={language} />}
-          {sectionEnabled("blogPreview") && pageEnabled("blog") && <BlogPreviewSection language={language} text={text} />}
-          {sectionEnabled("publications") && <PapersSection text={text} language={language} />}
+          {sectionEnabled("expertise") && <ExpertiseSection text={text} language={language} />}
+          {sectionEnabled("education") && <EducationSection text={text} language={language} />}
+          {sectionEnabled("organizations") && <OrganizationStrip />}
+          {sectionEnabled("mindmap") && <ExpertiseMindMap text={text} language={language} />}
         </div>
       </div>
     );
