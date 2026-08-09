@@ -21,6 +21,8 @@ import {
   Layers3,
   Mail,
   Map,
+  MapPin,
+  Menu,
   Microscope,
   Moon,
   Network,
@@ -28,7 +30,9 @@ import {
   PenLine,
   Satellite,
   Sun,
-  University
+  University,
+  X,
+  ChevronDown
 } from "lucide-react";
 import {
   education,
@@ -200,38 +204,20 @@ function useRoute() {
   return route;
 }
 
-function useInteractiveBackground() {
+function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    if (typeof window === "undefined") return undefined;
+    if (!menuOpen) return undefined;
 
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mediaQuery.matches) return undefined;
-
-    let frame = 0;
-
-    function handlePointerMove(event) {
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const x = event.clientX / window.innerWidth;
-        const y = event.clientY / window.innerHeight;
-        const root = document.documentElement;
-
-        root.style.setProperty("--bg-focus-x", `${Math.round(x * 100)}%`);
-        root.style.setProperty("--bg-focus-y", `${Math.round(y * 100)}%`);
-        root.style.setProperty("--contour-shift-x", `${((x - 0.5) * 18).toFixed(2)}px`);
-        root.style.setProperty("--contour-shift-y", `${((y - 0.5) * 14).toFixed(2)}px`);
-      });
+    function closeOnEscape(event) {
+      if (event.key === "Escape") setMenuOpen(false);
     }
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", handlePointerMove);
-    };
-  }, []);
-}
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
 
-function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
   return (
     <header className="site-header" id="top">
       <a className="brand" href="#top" aria-label={language === "es" ? "Ir al inicio" : "Go to home"}>
@@ -248,15 +234,33 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
         </span>
       </a>
 
-      <nav className="nav" aria-label={language === "es" ? "Navegación principal" : "Main navigation"}>
+      <nav
+        className={`nav ${menuOpen ? "open" : ""}`}
+        id="primary-navigation"
+        aria-label={language === "es" ? "Navegación principal" : "Main navigation"}
+      >
         {visibleNavigation().map((item) => (
-          <a key={item.href} href={item.href}>
+          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
             {pick(item.label, language)}
           </a>
         ))}
       </nav>
 
       <div className="header-actions">
+        <button
+          className="mobile-menu-button"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          aria-label={
+            language === "es"
+              ? menuOpen ? "Cerrar navegación" : "Abrir navegación"
+              : menuOpen ? "Close navigation" : "Open navigation"
+          }
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
         {featureEnabled("languageToggle") && (
           <button className="language-button" type="button" onClick={onLanguageToggle} aria-label={text.languageAria}>
             <Languages size={17} />
@@ -288,18 +292,24 @@ function Hero({ text }) {
   return (
     <section className="hero">
       <div className="hero-copy">
-        <p className="kicker">{text.heroKicker}</p>
+        <div className="hero-context">
+          <p className="kicker">{text.heroKicker}</p>
+          <span className="hero-location">
+            <MapPin size={14} />
+            {profile.location}
+          </span>
+        </div>
         <h1>{text.heroTitle}</h1>
         <p className="hero-lead">{text.heroSummary}</p>
 
         <div className="hero-actions">
-          <a className="button primary" href="#education">
-            <GraduationCap size={17} />
-            {text.buttons.education}
-          </a>
-          <a className="button secondary" href="#geocv">
+          <a className="button primary" href="#geocv">
             <Orbit size={17} />
             {text.buttons.trajectory}
+          </a>
+          <a className="button secondary" href="#education">
+            <GraduationCap size={17} />
+            {text.buttons.education}
           </a>
           <a className="button subtle" href="https://github.com/ryali93">
             <Github size={17} />
@@ -475,11 +485,19 @@ function ExpertiseMindMap({ text, language }) {
 
   return (
     <section className="section mindmap-section" aria-label="Mapa mental de expertise">
-      <SectionHeading kicker={text.sections.mindmap.kicker} title={text.sections.mindmap.title}>
-        {text.sections.mindmap.copy}
-      </SectionHeading>
+      <details className="mindmap-disclosure">
+        <summary>
+          <div>
+            <p className="kicker">{text.sections.mindmap.kicker}</p>
+            <h2>{text.sections.mindmap.title}</h2>
+          </div>
+          <p>{text.sections.mindmap.copy}</p>
+          <span className="disclosure-icon" aria-hidden="true">
+            <ChevronDown size={20} />
+          </span>
+        </summary>
 
-      <div className="mindmap">
+        <div className="mindmap">
         <svg className="mindmap-svg" viewBox="0 0 1120 680" role="img" aria-label="Mapa mental de áreas de trabajo">
           <defs>
             <filter id="softNodeShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -532,7 +550,8 @@ function ExpertiseMindMap({ text, language }) {
             </div>
           ))}
         </div>
-      </div>
+        </div>
+      </details>
     </section>
   );
 }
@@ -1449,7 +1468,6 @@ export default function App() {
   const { language, toggleLanguage } = useLanguage();
   const route = useRoute();
   const text = copy[language];
-  useInteractiveBackground();
 
   useEffect(() => {
     if (typeof window === "undefined") return;

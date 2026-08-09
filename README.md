@@ -87,7 +87,7 @@ linkedinShare = true
 
 [defaults]
 language = "en"
-theme = "dark"
+theme = "light"
 ```
 
 ## Blog y recursos

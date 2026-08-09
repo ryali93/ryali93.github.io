@@ -22,7 +22,7 @@ linkedinShare = true
 
 [defaults]
 language = "en"
-theme = "dark"
+theme = "light"
 
 [content]
 blogSource = "hugo-drafts/content/blog"
