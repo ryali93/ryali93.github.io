@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 350" role="img" aria-label="SERFOR: prototype validation F1 and mean IoU by task">
+  <rect width="690" height="350" fill="#f7f9ff"/>
+  <g font-family="system-ui,sans-serif" fill="#192543">
+    <text x="48" y="50" font-size="29" font-weight="650">SERFOR / U-Net</text>
+    <g transform="translate(2 0) scale(.94 1)">
+    <text x="112" y="108" font-size="22" text-anchor="end">F1</text>
+    <text x="112" y="204" font-size="22" text-anchor="end">mIoU</text>
+    <path d="M134 69V274 M250 69V274 M366 69V274 M482 69V274 M598 69V274" stroke="#cad3e9" fill="none"/>
+    <g fill="#1f30a4">
+      <rect x="134" y="76" width="359.14" height="20"/>
+      <rect x="134" y="172" width="298.35" height="20"/>
+    </g>
+    <g fill="#077070">
+      <rect x="134" y="105" width="364.70" height="20"/>
+      <rect x="134" y="201" width="315.98" height="20"/>
+    </g>
+    <g font-size="17" font-variant-numeric="tabular-nums">
+      <text x="502" y="92">0.774</text><text x="508" y="121">0.786</text>
+      <text x="441" y="188">0.643</text><text x="459" y="217">0.681</text>
+    </g>
+    <g font-size="16" text-anchor="middle" fill="#47536f">
+      <text x="134" y="306">0</text><text x="250" y="306">0.25</text>
+      <text x="366" y="306">0.50</text><text x="482" y="306">0.75</text><text x="598" y="306">1.00</text>
+    </g>
+    </g>
+  </g>
+</svg>

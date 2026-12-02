@@ -1,4 +1,5 @@
 +++
+draft = true
 id = "research-updates"
 slug = "avances-investigacion-docencia-software"
 date = "2026-06-21"

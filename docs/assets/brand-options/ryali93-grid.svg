@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-labelledby="title desc">
+  <title id="title">ryali93 — opción Grid</title>
+  <desc id="desc">Wordmark técnico y monoespaciado de ryali93</desc>
+  <g fill="none" fill-rule="evenodd">
+    <path d="M1 16V5H12M248 5h11v11M259 56v11h-11M12 67H1V56" stroke="#526777" stroke-width="2"/>
+    <path d="M17 5H243M17 67H243" stroke="#171b1f" stroke-opacity=".22"/>
+    <text
+      x="21"
+      y="45"
+      fill="#171b1f"
+      font-family="'Source Code Pro', Consolas, monospace"
+      font-size="29"
+      font-weight="700"
+      letter-spacing="3.2"
+    >ryali93</text>
+    <rect x="230" y="27" width="8" height="18" fill="#526777"/>
+  </g>
+</svg>

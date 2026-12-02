@@ -1,65 +1,51 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
   ArrowUpRight,
-  Award,
   BookOpen,
-  Boxes,
-  Braces,
   Building2,
-  Camera,
-  Code2,
-  Database,
-  Download,
-  FileImage,
   Github,
-  GraduationCap,
-  Heart,
-  Home,
   Languages,
   Linkedin,
-  Layers3,
   Mail,
-  Map,
   MapPin,
   Menu,
   Microscope,
   Moon,
-  Network,
   Orbit,
-  PenLine,
-  Satellite,
   Sun,
   University,
-  X,
-  ChevronDown
+  X
 } from "lucide-react";
 import {
-  education,
-  expertise,
-  geocvActivities,
-  layerLabels,
   copy,
-  mapStyleUrl,
   mindMap,
   navigation,
   organizations,
   personalProfile,
   profile,
-  projects,
-  publications,
-  toGeoJson
+  publications
 } from "./data/portfolio.js";
-import { blogPosts, findBlogPost } from "./data/blog.js";
+import { biography, researchInterests, selectedPapers } from "./data/home.js";
+import { findBlogPost } from "./data/blog.js";
 import { siteConfig } from "./data/siteConfig.js";
+import CvPage from "./components/CvPage.jsx";
+import ContornoBrand from "./components/ContornoBrand.jsx";
+import PublicationsPage from "./components/PublicationsPage.jsx";
+import TeachingPage from "./components/TeachingPage.jsx";
+import Figure from "./components/Figure.jsx";
+import { personalGallery } from "./data/personalGallery.js";
+import InstitutionMap from "./components/InstitutionMap.jsx";
+import { BlogPage, BlogPreview } from "./components/Blog.jsx";
+import { readPreference, savePreference, routeFromHash, sitePalette } from "./utils/preferences.js";
 
-const layerColors = {
-  public: "#7fb3d5",
-  research: "#58c4a6",
-  teaching: "#f0b75e",
-  open: "#b59cff"
-};
-const layerColor = (layer) => layerColors[layer] ?? "#54d8b0";
+let blogPostReady = false;
+const BlogPostPage = lazy(() => import("./components/BlogPostPage.jsx").then((module) => {
+  blogPostReady = true;
+  return module;
+}));
+const routeKey = (route) => `${route.name}:${route.slug ?? ""}`;
 
 function pick(value, language) {
   if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -78,23 +64,6 @@ function listField(item, key, language) {
   return item?.[key] ?? [];
 }
 
-function activityTitle(activity, language) {
-  return language === "en" ? activity.titleEn ?? activity.title : activity.title;
-}
-
-function activityContributions(activity, language) {
-  return language === "en" ? activity.contributionsEn ?? activity.contributions : activity.contributions;
-}
-
-function routeFromHash(hash) {
-  if (hash.startsWith("#/blog/")) {
-    return { name: "blog-detail", slug: decodeURIComponent(hash.replace("#/blog/", "")) };
-  }
-  if (hash.startsWith("#/blog")) return { name: "blog" };
-  if (hash.startsWith("#/publications")) return { name: "publications" };
-  if (hash.startsWith("#/personal")) return { name: "personal" };
-  return { name: "home" };
-}
 
 function sectionEnabled(key) {
   return siteConfig.sections?.[key] !== false;
@@ -121,36 +90,32 @@ function visibleNavigation() {
     if (item.href === "#education") return sectionEnabled("education");
     if (item.href === "#expertise") return sectionEnabled("expertise");
     if (item.href === "#geocv") return sectionEnabled("geocv");
-    if (item.href === "#projects") return sectionEnabled("projects");
+    if (item.href === "#/teaching") return pageEnabled("teaching");
     if (item.href === "#/publications") return sectionEnabled("publications");
     if (item.href === "#/blog") return pageEnabled("blog");
-    if (item.href === "#/personal") return pageEnabled("personal");
+    if (item.href === "#/cv") return pageEnabled("cv");
     return true;
   });
 }
 
-function blogPostHref(post) {
-  return `#/blog/${encodeURIComponent(post.slug ?? post.id)}`;
-}
 
 function useTheme() {
   const getInitialTheme = () => {
     if (typeof window === "undefined") return configuredTheme();
-    const saved = window.localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-    return configuredTheme();
+    return readPreference({ getItem: (key) => window.localStorage.getItem(key) }, "theme", ["light", "dark"], configuredTheme());
   };
 
   const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.palette = sitePalette(siteConfig.defaults.palette);
   }, [theme]);
 
   function toggleTheme() {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
-    window.localStorage.setItem("theme", next);
+    savePreference("theme", next);
   }
 
   return { theme, toggleTheme };
@@ -159,9 +124,7 @@ function useTheme() {
 function useLanguage() {
   const getInitialLanguage = () => {
     if (typeof window === "undefined") return configuredLanguage();
-    const saved = window.localStorage.getItem("language");
-    if (saved === "en" || saved === "es") return saved;
-    return configuredLanguage();
+    return readPreference({ getItem: (key) => window.localStorage.getItem(key) }, "language", ["en", "es"], configuredLanguage());
   };
 
   const [language, setLanguage] = useState(getInitialLanguage);
@@ -173,7 +136,7 @@ function useLanguage() {
   function toggleLanguage() {
     const next = language === "es" ? "en" : "es";
     setLanguage(next);
-    window.localStorage.setItem("language", next);
+    savePreference("language", next);
   }
 
   return { language, toggleLanguage };
@@ -186,21 +149,47 @@ function useRoute() {
   };
 
   const [route, setRoute] = useState(getInitialRoute);
+  const current = useRef(route);
 
   useEffect(() => {
+    let updateId = 0;
+    let transition;
     function handleHashChange() {
-      setRoute(routeFromHash(window.location.hash));
+      const next = routeFromHash(window.location.hash);
+      const old = current.current;
+      const id = ++updateId;
+      current.current = next;
+      transition?.skipTransition();
+      if (
+        !document.startViewTransition ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        routeKey(old) === routeKey(next) ||
+        next.section ||
+        (next.name === "blog-detail" && !blogPostReady)
+      ) {
+        setRoute(next);
+        return;
+      }
+      transition = document.startViewTransition(() => {
+        if (id !== updateId) return;
+        flushSync(() => setRoute(next));
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
     }
 
     window.addEventListener("hashchange", handleHashChange);
     handleHashChange();
-    return () => window.removeEventListener("hashchange", handleHashChange);
+    return () => {
+      updateId++;
+      transition?.skipTransition();
+      window.removeEventListener("hashchange", handleHashChange);
+    };
   }, []);
 
   return route;
 }
 
-function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
+function Header({ theme, language, text, onThemeToggle, onLanguageToggle, routeName }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -216,13 +205,7 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
 
   return (
     <header className="site-header" id="top">
-      <a className="brand" href="#top" aria-label={language === "es" ? "Ir al inicio" : "Go to home"}>
-        <img
-          className="brand-wordmark"
-          src={`${import.meta.env.BASE_URL}${profile.logo}`}
-          alt={profile.logoAlt ?? profile.name}
-        />
-      </a>
+      <ContornoBrand language={language} theme={theme} />
 
       <nav
         className={`nav ${menuOpen ? "open" : ""}`}
@@ -230,7 +213,7 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
         aria-label={language === "es" ? "Navegación principal" : "Main navigation"}
       >
         {visibleNavigation().map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+          <a key={item.href} href={item.href} aria-current={item.href === `#/${routeName.startsWith("blog") ? "blog" : routeName}` || (item.href === "#about" && routeName === "home") ? "page" : undefined} onClick={() => setMenuOpen(false)}>
             {pick(item.label, language)}
           </a>
         ))}
@@ -263,6 +246,7 @@ function Header({ theme, language, text, onThemeToggle, onLanguageToggle }) {
             type="button"
             onClick={onThemeToggle}
             aria-label={language === "es" ? "Cambiar tema" : "Change theme"}
+            title={language === "es" ? "Cambiar tema" : "Change theme"}
           >
             {theme === "light" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
@@ -287,54 +271,37 @@ function ProfileLinkIcon({ label }) {
   return <ArrowUpRight size={15} />;
 }
 
+
+
 function ProfileSidebar({ language, text }) {
+  const es = language === "es";
   return (
-    <aside className="profile-sidebar" aria-label={language === "es" ? "Perfil profesional" : "Professional profile"}>
+    <aside className="profile-sidebar" aria-label={es ? "Perfil profesional" : "Professional profile"}>
       <div className="profile-card">
-        <img
-          className="profile-portrait"
-          src={`${import.meta.env.BASE_URL}${personalProfile.photo}`}
-          alt={language === "es" ? `Retrato de ${profile.name}` : `Portrait of ${profile.name}`}
-        />
+        <img className="profile-portrait" src={`${import.meta.env.BASE_URL}${personalProfile.photo}`} width="800" height="800" fetchpriority="high" alt={es ? `Retrato de ${profile.name}` : `Portrait of ${profile.name}`} />
         <div className="profile-card-body">
           <h1>{profile.name}</h1>
           <p className="profile-position">{text.profileTitle}</p>
-          <p className="profile-location">
-            <MapPin size={14} />
-            {profile.location}
-          </p>
-
-          <a className="profile-email" href={`mailto:${profile.email}`}>
-            <Mail size={15} />
-            {profile.email}
-          </a>
-
+          <p className="profile-affiliation">Universidad de Salamanca · TIDOP</p>
+          <p className="profile-location"><MapPin size={14} />{field(profile, "location", language)}</p>
+          {featureEnabled("contactButton") && <a className="profile-email" href={`mailto:${profile.email}`}><Mail size={15} />{profile.email}</a>}
           <div className="profile-socials">
             {profile.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                <ProfileLinkIcon label={link.label} />
-                <span>{link.label}</span>
-              </a>
+              <a key={link.href} href={link.href}><ProfileLinkIcon label={link.label} />{link.label}</a>
             ))}
           </div>
+          {pageEnabled("cv") && <a className="profile-cv-link" href="#/cv"><BookOpen size={16} />{es ? "Currículum académico" : "Academic CV"}<ArrowUpRight size={15} /></a>}
         </div>
       </div>
     </aside>
   );
 }
 
-function Hero({ text }) {
+function About({ text, language }) {
   return (
     <section className="section about-section" id="about">
-      <p className="kicker">{text.heroKicker}</p>
       <h2>{text.heroTitle}</h2>
-      <p className="about-copy">{text.heroSummary}</p>
-      <p className="about-status">{text.availability}</p>
-      <div className="about-links">
-        <a href="#/publications">{text.sections.papers.title}</a>
-        <a href="#geocv">{text.sections.geocv.title}</a>
-        <a href={`mailto:${profile.email}`}>{text.contact}</a>
-      </div>
+      {sectionEnabled("hero") && biography[language].map((paragraph) => <p className="about-copy" key={paragraph}>{paragraph}</p>)}
     </section>
   );
 }
@@ -351,36 +318,6 @@ function SectionHeading({ kicker, title, children }) {
   );
 }
 
-function EducationSection({ text, language }) {
-  const icons = [Microscope, Code2, Map];
-  return (
-    <section className="section education-section" id="education">
-      <SectionHeading kicker={text.sections.education.kicker} title={text.sections.education.title}>
-        {text.sections.education.copy}
-      </SectionHeading>
-
-      <div className="education-grid">
-        {education.map((item, index) => {
-          const Icon = icons[index] ?? GraduationCap;
-          return (
-            <article key={item.degree} className="education-card">
-              <div className="card-icon"><Icon size={21} /></div>
-              <time>{item.period}</time>
-              <h3>{field(item, "degree", language)}</h3>
-              <strong>{field(item, "institution", language)}</strong>
-              <p>{field(item, "focus", language)}</p>
-              <div className="tag-row">
-                {listField(item, "tags", language).map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
 
 function OrganizationMark({ org }) {
   const Icon = org.kind === "academic" ? University : org.kind === "research" ? Microscope : Building2;
@@ -402,41 +339,41 @@ function OrganizationStrip() {
   );
 }
 
-function ActivityLogo({ activity, compact = false }) {
-  const logo = activity.logo ?? { initials: activity.organization.slice(0, 2), label: activity.organization, tone: activity.layer };
+
+
+
+function ResearchInterests({ language }) {
+  const es = language === "es";
   return (
-    <div className={`activity-logo ${compact ? "compact" : ""} ${logo.tone ?? activity.layer}`}>
-      <span>{logo.initials}</span>
-      {!compact && <small>{logo.label}</small>}
-    </div>
+    <section className="section home-prose" id="expertise">
+      <h2>{es ? "Intereses de investigación" : "Research interests"}</h2>
+      <ul className="research-interests">
+        {researchInterests.map(({ title, focus }) => (
+          <li key={title.en}><strong>{title[language]}:</strong> {focus[language]}</li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
-function ExpertiseSection({ text, language }) {
-  const icons = [Satellite, Braces, Database, Layers3, Network, Boxes];
+function SelectedPapers({ language }) {
+  const es = language === "es";
   return (
-    <section className="section" id="expertise">
-      <SectionHeading kicker={text.sections.expertise.kicker} title={text.sections.expertise.title}>
-        {text.sections.expertise.copy}
-      </SectionHeading>
-
-      <div className="expertise-grid">
-        {expertise.map((item, index) => {
-          const Icon = icons[index] ?? Layers3;
-          return (
-            <article key={item.title} className="expertise-card">
-              <div className="card-icon"><Icon size={21} /></div>
-              <h3>{field(item, "title", language)}</h3>
-              <p>{field(item, "summary", language)}</p>
-              <div className="tag-row">
-                {listField(item, "skills", language).map((skill) => (
-                  <span key={skill}>{skill}</span>
-                ))}
-              </div>
-            </article>
-          );
-        })}
+    <section className="section home-papers" id="selected-articles">
+      <div className="home-section-heading">
+        <h2>{es ? "Artículos seleccionados" : "Selected articles"}</h2>
+        <a href="#/publications">{es ? "Ver publicaciones" : "All publications"}</a>
       </div>
+      <ul>
+        {selectedPapers.map(({ doi, note }) => {
+          const paper = publications.find(({ href }) => href?.toLowerCase().endsWith(`/${doi}`));
+          return paper && <li key={doi}>
+            <div className="list-meta"><time>{paper.year}</time> · {paper.venue}</div>
+            <h3><a href={paper.href}>{paper.title}</a></h3>
+            <p>{note[language]}</p>
+          </li>;
+        })}
+      </ul>
     </section>
   );
 }
@@ -556,932 +493,32 @@ function ExpertiseMindMap({ text, language }) {
   );
 }
 
-function activityLngLat(activity) {
-  return [activity.coordinates[1], activity.coordinates[0]];
-}
 
-function routesGeoJson(activities) {
-  const lima = [-77.0428, -12.0464];
-  return {
-    type: "FeatureCollection",
-    features: activities.map((activity) => ({
-      type: "Feature",
-      geometry: {
-        type: "LineString",
-        coordinates: [lima, activityLngLat(activity)]
-      },
-      properties: {
-        id: activity.id,
-        layer: activity.layer,
-        color: layerColor(activity.layer)
-      }
-    }))
-  };
-}
 
-function boundsForActivities(activities, maplibregl) {
-  const bounds = new maplibregl.LngLatBounds();
-  activities.forEach((activity) => bounds.extend(activityLngLat(activity)));
-  return bounds;
-}
 
-function GeoCvMap({ activities, active, onSelect, language, text }) {
-  const mapContainer = useRef(null);
-  const mapRef = useRef(null);
-  const maplibreRef = useRef(null);
-  const popupRef = useRef(null);
-  const hasFocusedActiveRef = useRef(false);
-  const [mapReady, setMapReady] = useState(false);
-  const activeId = active.id;
 
-  useEffect(() => {
-    if (!mapContainer.current || mapRef.current) return undefined;
-    let disposed = false;
-    let map;
-
-    async function setupMap() {
-      const maplibreModule = await import("maplibre-gl");
-      const maplibregl = maplibreModule.default ?? maplibreModule;
-      if (disposed || !mapContainer.current) return;
-
-      maplibreRef.current = maplibregl;
-      map = new maplibregl.Map({
-        container: mapContainer.current,
-        style: mapStyleUrl,
-        center: [-56, 2],
-        zoom: 1.45,
-        pitch: 0,
-        bearing: 0,
-        dragRotate: false,
-        projection: { type: "globe" },
-        attributionControl: false
-      });
-
-      map.touchZoomRotate.disableRotation();
-
-      mapRef.current = map;
-      popupRef.current = new maplibregl.Popup({
-        closeButton: false,
-        closeOnClick: false,
-        offset: 16,
-        maxWidth: "280px"
-      });
-
-      map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
-      map.addControl(new maplibregl.FullscreenControl(), "top-right");
-      map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
-
-      map.on("load", () => {
-        map.addSource("geocv-routes", {
-          type: "geojson",
-          data: routesGeoJson(activities)
-        });
-        map.addSource("geocv-points", {
-          type: "geojson",
-          data: toGeoJson(activities)
-        });
-
-        map.addLayer({
-          id: "geocv-routes",
-          type: "line",
-          source: "geocv-routes",
-          paint: {
-            "line-color": ["get", "color"],
-            "line-width": 1.7,
-            "line-opacity": 0.58,
-            "line-dasharray": [1.5, 1.2]
-          }
-        });
-
-        map.addLayer({
-          id: "geocv-points-halo",
-          type: "circle",
-          source: "geocv-points",
-          paint: {
-            "circle-radius": ["case", ["==", ["get", "id"], activeId], 18, 12],
-            "circle-color": ["match", ["get", "layer"], "public", layerColors.public, "research", layerColors.research, "teaching", layerColors.teaching, "open", layerColors.open, "#54d8b0"],
-            "circle-opacity": ["case", ["==", ["get", "id"], activeId], 0.2, 0.08]
-          }
-        });
-
-        map.addLayer({
-          id: "geocv-points",
-          type: "circle",
-          source: "geocv-points",
-          paint: {
-            "circle-radius": ["case", ["==", ["get", "id"], activeId], 8.5, 6],
-            "circle-color": ["match", ["get", "layer"], "public", layerColors.public, "research", layerColors.research, "teaching", layerColors.teaching, "open", layerColors.open, "#54d8b0"],
-            "circle-stroke-color": "#ffffff",
-            "circle-stroke-width": ["case", ["==", ["get", "id"], activeId], 2.2, 1.4]
-          }
-        });
-
-        map.addLayer({
-          id: "geocv-labels",
-          type: "symbol",
-          source: "geocv-points",
-        layout: {
-          "text-field": ["get", "organization"],
-          "text-font": ["Noto Sans Regular"],
-          "text-size": 12,
-          "text-offset": [0, 1.35],
-            "text-anchor": "top",
-            "text-allow-overlap": false
-          },
-          paint: {
-            "text-color": "#0b171a",
-            "text-halo-color": "#ffffff",
-            "text-halo-width": 1.2
-          }
-        });
-
-        map.on("click", "geocv-points", (event) => {
-          const id = event.features?.[0]?.properties?.id;
-          if (id) onSelect(id);
-        });
-        map.on("mouseenter", "geocv-points", () => {
-          map.getCanvas().style.cursor = "pointer";
-        });
-        map.on("mouseleave", "geocv-points", () => {
-          map.getCanvas().style.cursor = "";
-        });
-
-        setMapReady(true);
-      });
-    }
-
-    setupMap();
-
-    return () => {
-      disposed = true;
-      popupRef.current?.remove();
-      map?.remove();
-      mapRef.current = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!mapReady || !map) return;
-    const maplibregl = maplibreRef.current;
-    if (!maplibregl) return;
-
-    map.getSource("geocv-points")?.setData(toGeoJson(activities));
-    map.getSource("geocv-routes")?.setData(routesGeoJson(activities));
-
-    if (activities.length > 1) {
-      map.fitBounds(boundsForActivities(activities, maplibregl), {
-        padding: { top: 70, right: 70, bottom: 70, left: 70 },
-        maxZoom: 4.3,
-        duration: 900
-      });
-    }
-  }, [activities, mapReady]);
-
-  useEffect(() => {
-    const map = mapRef.current;
-    if (!mapReady || !map) return;
-
-    const activeExpression = ["==", ["get", "id"], active.id];
-    if (map.getLayer("geocv-points")) {
-      map.setPaintProperty("geocv-points", "circle-radius", ["case", activeExpression, 8.5, 6]);
-      map.setPaintProperty("geocv-points", "circle-stroke-width", ["case", activeExpression, 2.2, 1.4]);
-      map.setPaintProperty("geocv-points-halo", "circle-radius", ["case", activeExpression, 18, 12]);
-      map.setPaintProperty("geocv-points-halo", "circle-opacity", ["case", activeExpression, 0.2, 0.08]);
-    }
-
-    const coordinates = activityLngLat(active);
-    if (hasFocusedActiveRef.current) {
-      map.flyTo({
-        center: coordinates,
-        zoom: active.zoom ?? (Math.abs(active.coordinates[0]) < 1 && Math.abs(active.coordinates[1]) < 1 ? 1.8 : 3.7),
-        bearing: 0,
-        pitch: 0,
-        speed: 0.75,
-        curve: 1.4,
-        essential: true
-      });
-    } else {
-      hasFocusedActiveRef.current = true;
-    }
-
-    popupRef.current
-      ?.setLngLat(coordinates)
-      .setHTML(
-        `<strong>${active.organization}</strong><span>${active.period}</span><p>${activityTitle(active, language)}</p>`
-      )
-      .addTo(map);
-  }, [active, language, mapReady]);
-
+function PersonalSection({ language }) {
+  const es = language === "es";
   return (
-    <div className="geocv-map-wrap">
-      <div ref={mapContainer} className="geocv-map" aria-label={text.sections.geocv.title} />
-    </div>
-  );
-}
-
-function ResourceSlot({ icon: Icon, label, items }) {
-  if (!items.length) return null;
-  return (
-    <div className="resource-slot">
-      <Icon size={16} />
-      <span>{label}</span>
-      <strong>{items.length}</strong>
-    </div>
-  );
-}
-
-function ResourceGrid({ item, text }) {
-  const resources = [
-    { icon: Github, label: text.resources.repositories, items: item.repositories },
-    { icon: FileImage, label: text.resources.images, items: item.images },
-    { icon: Award, label: text.resources.awards, items: item.awards }
-  ].filter((resource) => resource.items.length);
-
-  if (!resources.length) return null;
-
-  return (
-    <div className="resource-grid" aria-label="Material adicional de experiencia">
-      {resources.map((resource) => (
-        <ResourceSlot key={resource.label} {...resource} />
-      ))}
-    </div>
-  );
-}
-
-function renderInlineMarkdown(text) {
-  const parts = [];
-  const pattern = /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g;
-  let lastIndex = 0;
-  let match;
-
-  while ((match = pattern.exec(text)) !== null) {
-    if (match.index > lastIndex) {
-      parts.push(text.slice(lastIndex, match.index));
-    }
-
-    const token = match[0];
-    const key = `${token}-${match.index}`;
-    if (token.startsWith("**")) {
-      parts.push(<strong key={key}>{token.slice(2, -2)}</strong>);
-    } else if (token.startsWith("`")) {
-      parts.push(<code key={key}>{token.slice(1, -1)}</code>);
-    } else {
-      const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      parts.push(
-        <a key={key} href={linkMatch?.[2] ?? "#"}>
-          {linkMatch?.[1] ?? token}
-        </a>
-      );
-    }
-
-    lastIndex = pattern.lastIndex;
-  }
-
-  if (lastIndex < text.length) {
-    parts.push(text.slice(lastIndex));
-  }
-
-  return parts;
-}
-
-function MarkdownContent({ source }) {
-  const elements = [];
-  const lines = String(source ?? "").split(/\r?\n/);
-  let paragraph = [];
-  let list = [];
-  let code = [];
-  let inCode = false;
-
-  function flushParagraph() {
-    if (!paragraph.length) return;
-    elements.push(<p key={`p-${elements.length}`}>{renderInlineMarkdown(paragraph.join(" "))}</p>);
-    paragraph = [];
-  }
-
-  function flushList() {
-    if (!list.length) return;
-    elements.push(
-      <ul key={`ul-${elements.length}`}>
-        {list.map((item) => (
-          <li key={item}>{renderInlineMarkdown(item)}</li>
-        ))}
-      </ul>
-    );
-    list = [];
-  }
-
-  lines.forEach((line) => {
-    const trimmed = line.trim();
-
-    if (trimmed.startsWith("```")) {
-      if (inCode) {
-        elements.push(
-          <pre key={`code-${elements.length}`}>
-            <code>{code.join("\n")}</code>
-          </pre>
-        );
-        code = [];
-      } else {
-        flushParagraph();
-        flushList();
-      }
-      inCode = !inCode;
-      return;
-    }
-
-    if (inCode) {
-      code.push(line);
-      return;
-    }
-
-    if (!trimmed) {
-      flushParagraph();
-      flushList();
-      return;
-    }
-
-    const heading = trimmed.match(/^(#{2,4})\s+(.+)$/);
-    if (heading) {
-      flushParagraph();
-      flushList();
-      const Tag = heading[1].length === 2 ? "h2" : heading[1].length === 3 ? "h3" : "h4";
-      elements.push(<Tag key={`h-${elements.length}`}>{renderInlineMarkdown(heading[2])}</Tag>);
-      return;
-    }
-
-    if (trimmed.startsWith("- ")) {
-      flushParagraph();
-      list.push(trimmed.slice(2));
-      return;
-    }
-
-    flushList();
-    paragraph.push(trimmed);
-  });
-
-  flushParagraph();
-  flushList();
-
-  if (code.length) {
-    elements.push(
-      <pre key={`code-${elements.length}`}>
-        <code>{code.join("\n")}</code>
-      </pre>
-    );
-  }
-
-  return <div className="markdown-body">{elements}</div>;
-}
-
-function GeoCvSection({ language, text }) {
-  const orderedActivities = useMemo(() => [...geocvActivities].reverse(), []);
-  const [layer, setLayer] = useState("all");
-  const [activeId, setActiveId] = useState(orderedActivities[0].id);
-
-  const filtered = useMemo(
-    () => (layer === "all" ? orderedActivities : orderedActivities.filter((item) => item.layer === layer)),
-    [layer, orderedActivities]
-  );
-  const active = filtered.find((item) => item.id === activeId) ?? filtered[0] ?? orderedActivities[0];
-
-  function changeLayer(nextLayer) {
-    setLayer(nextLayer);
-    const nextActivities = nextLayer === "all" ? orderedActivities : orderedActivities.filter((item) => item.layer === nextLayer);
-    if (!nextActivities.some((item) => item.id === activeId)) {
-      setActiveId(nextActivities[0]?.id ?? orderedActivities[0].id);
-    }
-  }
-
-  const geoJsonHref = useMemo(() => {
-    const json = JSON.stringify(toGeoJson(geocvActivities), null, 2);
-    return `data:application/geo+json;charset=utf-8,${encodeURIComponent(json)}`;
-  }, []);
-
-  return (
-    <section className="section geocv-section" id="geocv">
-      <SectionHeading kicker={text.sections.geocv.kicker} title={text.sections.geocv.title}>
-        {text.sections.geocv.copy}
-      </SectionHeading>
-
-      <div className="geocv-layout">
-        <aside className="geocv-panel">
-          <div className="layer-toolbar" role="toolbar" aria-label="Capas del GeoCV">
-            {Object.entries(layerLabels).map(([key, label]) => (
-              <button key={key} className={layer === key ? "active" : ""} type="button" onClick={() => changeLayer(key)}>
-                {pick(label, language)}
-              </button>
-            ))}
+    <section className="section home-personal" id="personal" aria-labelledby="personal-title">
+      <header className="plain-heading">
+        <h2 id="personal-title">Personal</h2>
+        <p>{es
+          ? "Fuera del trabajo me gusta salir en bici, hacer fotos y conocer pueblos a pie. En casa suelo dibujar piezas para imprimirlas en 3D."
+          : "Outside work I like cycling, taking photos and exploring small towns on foot. At home I often design small objects to 3D-print."}</p>
+      </header>
+      {personalGallery.length > 0 && (
+        <section className="personal-album document-section" aria-labelledby="personal-album-title">
+            <h3 id="personal-album-title">{es ? "Fotos" : "Photos"}</h3>
+          <div className="personal-gallery-grid" data-single={personalGallery.length === 1}>
+            {personalGallery.map((photo) => <Figure key={photo.src} {...photo} alt={pick(photo.alt, language)} language={language} />)}
           </div>
-
-          <div className="activity-list">
-            {filtered.map((activity) => (
-              <button
-                key={activity.id}
-                className={`activity-card ${activity.id === active.id ? "active" : ""}`}
-                type="button"
-                onClick={() => setActiveId(activity.id)}
-              >
-                <ActivityLogo activity={activity} />
-                <span>{activity.period} · {activity.place}</span>
-                <strong>{activityTitle(activity, language)}</strong>
-              </button>
-            ))}
-          </div>
-        </aside>
-
-        <div className="map-shell">
-          <div className="map-toolbar">
-            <div>
-              <span>{text.map.toolbarKicker}</span>
-              <strong>{active.organization} · {active.period}</strong>
-            </div>
-            {featureEnabled("geojsonDownload") && (
-              <a className="download-link" href={geoJsonHref} download="roy-yali-geocv.geojson">
-                <Download size={16} />
-                {text.map.download}
-              </a>
-            )}
-          </div>
-
-          <GeoCvMap activities={filtered} active={active} onSelect={setActiveId} language={language} text={text} />
-
-          <article className="activity-detail">
-            <div className="activity-detail-head">
-              <ActivityLogo activity={active} />
-              <div>
-                <p className="kicker">{pick(layerLabels[active.layer], language)} · {active.place}</p>
-                <h3>{activityTitle(active, language)}</h3>
-              </div>
-            </div>
-            <ul>
-              {activityContributions(active, language).map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <div className="tag-row">
-              {active.stack.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-            <ResourceGrid item={active} text={text} />
-            <div className="link-row">
-              {active.evidence.map((link) => (
-                <a key={link.href} href={link.href}>
-                  {link.label}
-                  <ArrowUpRight size={14} />
-                </a>
-              ))}
-            </div>
-          </article>
-        </div>
-      </div>
+        </section>
+      )}
     </section>
   );
 }
 
-function BlogThumbnail({ post, language }) {
-  const [failed, setFailed] = useState(false);
-  const src = post.thumbnail ? `${import.meta.env.BASE_URL}${post.thumbnail}` : "";
-
-  if (!src || failed) {
-    return (
-      <div className="blog-thumb fallback" aria-label={pick(post.title, language)}>
-        <PenLine size={28} />
-        <span>{pick(post.type, language)}</span>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      className="blog-thumb"
-      src={src}
-      alt={pick(post.title, language)}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-function BlogPostCard({ post, language, text, compact = false }) {
-  const links = post.links ?? [];
-  const primaryLink = links[0];
-  const detailHref = blogPostHref(post);
-  const shareHref = primaryLink
-    ? `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(primaryLink.href)}`
-    : "https://www.linkedin.com/in/ryali93/";
-
-  return (
-    <article className={`blog-card ${compact ? "compact" : ""}`}>
-      <BlogThumbnail post={post} language={language} />
-      <div className="blog-card-body">
-        <div className="note-meta">
-          <span>{pick(post.format ?? post.type, language)}</span>
-          <time>{post.date}</time>
-          <span>{pick(post.readingTime, language)}</span>
-        </div>
-        <h3>
-          <a href={detailHref}>{pick(post.title, language)}</a>
-        </h3>
-        <p>{pick(post.summary, language)}</p>
-        {!compact && post.details && <p className="blog-detail">{pick(post.details, language)}</p>}
-        {/* {!compact && (
-          <div className="blog-comment">
-            <span>{text.notes.commentary}</span>
-            <p>{pick(post.comment, language)}</p>
-          </div>
-        )} */}
-
-        {!compact && (
-          <>
-            <div className="blog-info-grid">
-              <div>
-                <span>{text.blog.audience}</span>
-                <strong>{pick(post.audience, language)}</strong>
-              </div>
-              <div>
-                <span>{text.blog.materials}</span>
-                <div className="tag-row">
-                  {(post.materials ?? []).map((item) => (
-                    <span key={pick(item.label, language)}>{pick(item.label, language)}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="tag-row">
-              {post.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          </>
-        )}
-
-        <div className="blog-actions">
-          <a href={detailHref}>
-            <BookOpen size={15} />
-            {text.blog.readMore}
-          </a>
-          {!compact && links.map((link) => (
-              <a key={link.href} href={link.href}>
-                {pick(link.label, language)}
-                <ArrowUpRight size={14} />
-              </a>
-            ))}
-          {!compact && featureEnabled("linkedinShare") && (
-            <a href={shareHref}>
-              <Linkedin size={15} />
-              {text.notes.shareLinkedin}
-            </a>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function BlogPage({ language, text }) {
-  const postsByYear = blogPosts.reduce((groups, post) => {
-    const year = String(post.date ?? "").slice(0, 4) || "—";
-    groups[year] = [...(groups[year] ?? []), post];
-    return groups;
-  }, {});
-
-  return (
-    <section className="section subpage notes-section" id="blog">
-      <a className="back-link" href="#top">
-        <Home size={15} />
-        {language === "en" ? "Home" : "Inicio"}
-      </a>
-      <SectionHeading kicker={text.sections.notes.kicker} title={text.sections.notes.title}>
-        {text.sections.notes.copy}
-      </SectionHeading>
-
-      <div className="blog-page-layout">
-        <div className="blog-year-groups">
-          {Object.entries(postsByYear).map(([year, posts]) => (
-            <section className="blog-year-section" id={`blog-year-${year}`} key={year}>
-              <h2>{year}</h2>
-              <div className="blog-year-card">
-                {posts.map((post) => (
-                  <BlogPostCard key={post.id} post={post} language={language} text={text} compact />
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-        <aside className="blog-year-nav" aria-label={language === "en" ? "Years" : "Años"}>
-          {Object.keys(postsByYear).map((year) => (
-            <a key={year} href={`#blog-year-${year}`}>{year}</a>
-          ))}
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-function BlogPostDetailPage({ post, language, text }) {
-  if (!post) {
-    return (
-      <section className="section subpage notes-section" id="blog-detail">
-        <a className="back-link" href="#/blog">
-          <BookOpen size={15} />
-          {language === "en" ? "Back to blog" : "Volver al blog"}
-        </a>
-        <SectionHeading
-          kicker={text.sections.notes.kicker}
-          title={language === "en" ? "Post not found" : "Entrada no encontrada"}
-        >
-          {language === "en"
-            ? "The Markdown file may have been renamed or hidden."
-            : "Es posible que el archivo Markdown haya cambiado de nombre o esté oculto."}
-        </SectionHeading>
-      </section>
-    );
-  }
-
-  const links = post.links ?? [];
-  const shareUrl = typeof window !== "undefined" ? window.location.href : links[0]?.href ?? "";
-  const shareHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`;
-
-  return (
-    <section className="section subpage blog-detail-page" id="blog-detail">
-      <a className="back-link" href="#/blog">
-        <BookOpen size={15} />
-        {language === "en" ? "Back to blog" : "Volver al blog"}
-      </a>
-
-      <article className="post-detail-shell">
-        <header className="post-detail-hero">
-          <div>
-            <div className="note-meta">
-              <span>{pick(post.format ?? post.type, language)}</span>
-              <time>{post.date}</time>
-              <span>{pick(post.readingTime, language)}</span>
-            </div>
-            <h1>{pick(post.title, language)}</h1>
-            <p className="hero-lead">{pick(post.summary, language)}</p>
-            <div className="tag-row">
-              {(post.tags ?? []).map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          </div>
-          <BlogThumbnail post={post} language={language} />
-        </header>
-
-        <div className="post-detail-grid">
-          <aside className="post-sidebar" aria-label={language === "en" ? "Post metadata" : "Metadatos de la entrada"}>
-            <div className="post-sidebar-block">
-              <span>{text.blog.audience}</span>
-              <strong>{pick(post.audience, language)}</strong>
-            </div>
-
-            {/* {post.comment && (
-              <div className="post-sidebar-block">
-                <span>{text.notes.commentary}</span>
-                <p>{pick(post.comment, language)}</p>
-              </div>
-            )} */}
-
-            {(post.materials ?? []).length > 0 && (
-              <div className="post-sidebar-block">
-                <span>{text.blog.materials}</span>
-                <div className="tag-row">
-                  {post.materials.map((item) => (
-                    <span key={pick(item.label, language)}>{pick(item.label, language)}</span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {links.length > 0 && (
-              <div className="post-sidebar-block">
-                <span>{text.notes.source}</span>
-                <div className="link-row">
-                  {links.map((link) => (
-                    <a key={link.href} href={link.href}>
-                      {pick(link.label, language)}
-                      <ArrowUpRight size={14} />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {featureEnabled("linkedinShare") && (
-              <a className="button secondary post-share" href={shareHref}>
-                <Linkedin size={16} />
-                {text.notes.shareLinkedin}
-              </a>
-            )}
-          </aside>
-
-          <MarkdownContent source={post.content} />
-        </div>
-      </article>
-    </section>
-  );
-}
-
-function PersonalPhoto({ text }) {
-  const [failed, setFailed] = useState(false);
-  const photoSrc = `${import.meta.env.BASE_URL}${personalProfile.photo}`;
-
-  if (failed) {
-    return (
-      <div className="personal-photo fallback" aria-label={text.personal.photoAlt}>
-        <Camera size={34} />
-        <strong>RY</strong>
-      </div>
-    );
-  }
-
-  return (
-    <img
-      className="personal-photo"
-      src={photoSrc}
-      alt={text.personal.photoAlt}
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-function PersonalPage({ language, text }) {
-  const interestIcons = [Map, Camera, BookOpen, Heart, Boxes];
-
-  return (
-    <section className="section subpage personal-page" id="personal">
-      <a className="back-link" href="#top">
-        <Home size={15} />
-        {language === "en" ? "Home" : "Inicio"}
-      </a>
-
-      <div className="personal-intro-layout">
-        <div className="personal-intro-copy">
-          <p className="kicker">{text.personal.kicker}</p>
-          <h1>{text.personal.title}</h1>
-          <p className="personal-lead">{text.personal.copy}</p>
-          <p>{pick(personalProfile.intro, language)}</p>
-
-          <div className="personal-facts">
-            {personalProfile.facts.map((fact) => (
-              <div key={pick(fact.label, language)}>
-                <span>{pick(fact.label, language)}</span>
-                <strong>{pick(fact.value, language)}</strong>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <figure className="personal-portrait-frame">
-          <PersonalPhoto text={text} />
-          <figcaption>{language === "en" ? "Between Peru and Spain." : "Entre Perú y España."}</figcaption>
-        </figure>
-      </div>
-
-      <section className="personal-principles" aria-label={language === "en" ? "Ideas I keep close" : "Ideas que me acompañan"}>
-        <p className="kicker">{language === "en" ? "Two ideas" : "Dos ideas"}</p>
-        <div className="personal-quote-grid">
-          {personalProfile.quotes.map((quote) => (
-            <blockquote key={quote.author} className="personal-quote">
-              <p>“{pick(quote.text, language)}”</p>
-              <footer>
-                <strong>{quote.author}</strong>
-                <a href={quote.href} target="_blank" rel="noreferrer">
-                  {pick(quote.source, language)} <ArrowUpRight size={12} />
-                </a>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-
-      <div className="personal-interests">
-        <SectionHeading
-          kicker={language === "en" ? "Interests" : "Intereses"}
-          title={text.personal.interestsTitle}
-        />
-
-        <div className="personal-interest-list">
-          {personalProfile.interests.map((item, index) => {
-            const Icon = interestIcons[index] ?? Heart;
-            return (
-              <article key={pick(item.title, language)} className="personal-interest-row">
-                <span className="personal-interest-number">{String(index + 1).padStart(2, "0")}</span>
-                <div className="personal-interest-icon"><Icon size={18} /></div>
-                <div className="personal-interest-body">
-                  <h2>{pick(item.title, language)}</h2>
-                  <p>{pick(item.text, language)}</p>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <p className="personal-close">{text.personal.close}</p>
-      </div>
-    </section>
-  );
-}
-
-function ProjectThumbnail({ project }) {
-  const [failed, setFailed] = useState(false);
-  const src = project.image ? `${import.meta.env.BASE_URL}${project.image}` : "";
-
-  if (!src || failed) {
-    return (
-      <div className="project-thumb fallback" aria-label={project.title}>
-        <Code2 size={24} />
-      </div>
-    );
-  }
-
-  return (
-    <img
-      className="project-thumb"
-      src={src}
-      alt={project.title}
-      loading="lazy"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-function ProjectsSection({ text, language }) {
-  return (
-    <section className="section" id="projects">
-      <SectionHeading kicker={text.sections.projects.kicker} title={text.sections.projects.title}>
-        {text.sections.projects.copy}
-      </SectionHeading>
-
-      <div className="project-grid">
-        {projects.map((project) => (
-          <article key={project.title} className="project-card">
-            <ProjectThumbnail project={project} />
-            <div className="project-card-body">
-              <div className="project-meta">
-                <span>{field(project, "type", language)}</span>
-                <span>{project.year}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{field(project, "summary", language)}</p>
-              <div className="link-row">
-                {project.links.map((link) => (
-                  <a key={link.href} href={link.href}>
-                    {pick(link.label, language)}
-                    <ArrowUpRight size={14} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function PapersPage({ text, language }) {
-  return (
-    <section className="section subpage publications-page" id="papers">
-      <a className="back-link" href="#top">
-        <Home size={15} />
-        {language === "en" ? "Home" : "Inicio"}
-      </a>
-      <SectionHeading kicker={text.sections.papers.kicker} title={text.sections.papers.title}>
-        {text.sections.papers.copy}
-      </SectionHeading>
-
-      <div className="paper-list">
-        {publications.map((paper) => (
-          <article key={paper.title} className="paper-row">
-            <time>{field(paper, "year", language)}</time>
-            <div className="paper-copy">
-              <h3><a href={paper.href}>{paper.title}</a></h3>
-              <p className="paper-authors">{paper.authors}</p>
-              <p className="paper-venue"><em>{paper.venue}</em> · {field(paper, "kind", language)}</p>
-              <p className="paper-signal">{field(paper, "signal", language)}</p>
-            </div>
-            <a className="paper-link" href={paper.href} aria-label={paper.title}>
-              <ArrowUpRight size={17} />
-            </a>
-          </article>
-        ))}
-      </div>
-
-      <div className="publication-profiles">
-        <a href="https://scholar.google.es/citations?user=B-f-sv4AAAAJ&hl=es">
-          Google Scholar <ArrowUpRight size={14} />
-        </a>
-        <a href="https://orcid.org/0000-0003-4542-3755">
-          ORCID <ArrowUpRight size={14} />
-        </a>
-      </div>
-    </section>
-  );
-}
 
 function Footer({ text }) {
   return (
@@ -1506,53 +543,77 @@ export default function App() {
   const { language, toggleLanguage } = useLanguage();
   const route = useRoute();
   const text = copy[language];
+  const viewKey = routeKey(route);
+  const post = route.name === "blog-detail" || route.name === "blog-project" ? findBlogPost(route.slug) : null;
+  const previousView = useRef(viewKey);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    window.requestAnimationFrame(() => {
+    const frame = window.requestAnimationFrame(() => {
+      if (previousView.current !== viewKey) {
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+        previousView.current = viewKey;
+      }
       const hash = window.location.hash;
-      if (route.name === "home" && hash && !hash.startsWith("#/") && hash !== "#") {
-        document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+      if (route.name === "cv" && route.section) {
+        const entry = route.entry && document.getElementById(`cv-entry-${route.entry}`);
+        (entry || document.getElementById(`cv-${route.section}`))?.scrollIntoView({ block: "start", behavior: "instant" });
+        entry?.focus?.({ preventScroll: true });
+        return;
+      }
+      if (route.name === "teaching" && route.section) {
+        document.getElementById(route.section)?.scrollIntoView({ block: "start" });
+        return;
+      }
+      if (route.name === "home" && (route.section || (hash && !hash.startsWith("#/") && hash !== "#"))) {
+        document.getElementById(route.section ?? hash.slice(1))?.scrollIntoView({ block: "start" });
         return;
       }
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     });
-  }, [route]);
+    return () => window.cancelAnimationFrame(frame);
+  }, [route, viewKey]);
 
   const mainContent =
-    route.name === "blog" && pageEnabled("blog") ? (
-      <BlogPage language={language} text={text} />
-    ) : route.name === "blog-detail" && pageEnabled("blog") ? (
-      <BlogPostDetailPage post={findBlogPost(route.slug)} language={language} text={text} />
+    route.name === "cv" && pageEnabled("cv") ? (
+      <CvPage language={language} map={sectionEnabled("geocv") ? <InstitutionMap language={language} targetId={route.institution} /> : null} />
+    ) : (route.name === "blog" || (route.name === "blog-project" && !post)) && pageEnabled("blog") ? (
+      <BlogPage language={language} initialTag={route.tag} initialKind={route.kind} projectsEnabled={sectionEnabled("projects")} projectSlug={route.slug} />
+    ) : (route.name === "blog-detail" || post) && pageEnabled("blog") ? (
+      <Suspense fallback={<div className="subpage"><p role="status">{language === "es" ? "Cargando entrada…" : "Loading post…"}</p></div>}>
+        <BlogPostPage key={route.slug} post={post} language={language} theme={theme} section={route.section} />
+      </Suspense>
+    ) : route.name === "teaching" && pageEnabled("teaching") ? (
+      <TeachingPage language={language} />
     ) : route.name === "publications" && sectionEnabled("publications") ? (
-      <PapersPage language={language} text={text} />
-    ) : route.name === "personal" && pageEnabled("personal") ? (
-      <PersonalPage language={language} text={text} />
+      <PublicationsPage language={language} />
     ) : (
       <div className="home-layout">
         <ProfileSidebar language={language} text={text} />
         <div className="home-main">
-          {sectionEnabled("hero") && <Hero text={text} />}
-          {sectionEnabled("geocv") && <GeoCvSection language={language} text={text} />}
-          {sectionEnabled("projects") && <ProjectsSection text={text} language={language} />}
-          {sectionEnabled("expertise") && <ExpertiseSection text={text} language={language} />}
-          {sectionEnabled("education") && <EducationSection text={text} language={language} />}
+          <About language={language} text={text} />
+          {sectionEnabled("expertise") && <ResearchInterests language={language} />}
+          {sectionEnabled("publications") && <SelectedPapers language={language} />}
+          {pageEnabled("blog") && sectionEnabled("blogPreview") && <BlogPreview language={language} />}
           {sectionEnabled("organizations") && <OrganizationStrip />}
           {sectionEnabled("mindmap") && <ExpertiseMindMap text={text} language={language} />}
+          {pageEnabled("personal") && <PersonalSection language={language} />}
         </div>
       </div>
     );
 
   return (
     <div className="page-shell">
+      <a className="skip-link" href="#main-content" onClick={(event) => { event.preventDefault(); document.getElementById("main-content")?.focus(); }}>{language === "es" ? "Saltar al contenido" : "Skip to content"}</a>
       <Header
         theme={theme}
         language={language}
         text={text}
         onThemeToggle={toggleTheme}
         onLanguageToggle={toggleLanguage}
+        routeName={route.name}
       />
-      <main>{mainContent}</main>
+      <main id="main-content" tabIndex={-1}><div className="route-view" key={viewKey}>{mainContent}</div></main>
       <Footer text={text} />
     </div>
   );

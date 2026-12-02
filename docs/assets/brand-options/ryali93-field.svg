@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-labelledby="title desc">
+  <title id="title">ryali93 — opción Field</title>
+  <desc id="desc">Wordmark compacto de inspiración cartográfica para ryali93</desc>
+  <g fill="none" fill-rule="evenodd">
+    <text
+      x="3"
+      y="59"
+      fill="#171b1f"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="65"
+      font-style="italic"
+      font-weight="700"
+    >r</text>
+    <path d="M58 9V63" stroke="#526777" stroke-width="2"/>
+    <text
+      x="76"
+      y="29"
+      fill="#171b1f"
+      font-family="Arial, Helvetica, sans-serif"
+      font-size="18"
+      font-weight="700"
+      letter-spacing="5.5"
+    >YALI</text>
+    <text
+      x="76"
+      y="56"
+      fill="#526777"
+      font-family="'Source Code Pro', Consolas, monospace"
+      font-size="23"
+      font-weight="600"
+      letter-spacing="2"
+    >93</text>
+    <g transform="translate(222 36)" stroke="#171b1f">
+      <circle r="15" stroke-opacity=".5"/>
+      <circle r="4" fill="#171b1f"/>
+      <path d="M0-21V-9M0 9v12M-21 0h12M9 0h12"/>
+    </g>
+  </g>
+</svg>

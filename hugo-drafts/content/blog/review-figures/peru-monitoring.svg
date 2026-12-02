@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 350" role="img" aria-label="Radar and optical imagery, an alert polygon, and analyst review">
+  <rect width="690" height="350" fill="#f7f9ff"/>
+  <g font-family="system-ui,sans-serif" fill="#192543">
+    <g fill="#e7ebfa" stroke="#3447a6" stroke-width="3">
+      <path d="M53 101h144v144H53Z M271 101h144v144H271Z M489 101h144v144H489Z"/>
+    </g>
+    <g stroke="#8b99c7" fill="none" stroke-width="2">
+      <path d="M63 155c37 0 36-40 64-40s26 32 60 32M63 178c37 0 36-40 64-40s26 32 60 32M63 201c37 0 36-40 64-40s26 32 60 32M63 224c37 0 36-40 64-40s26 32 60 32"/>
+      <path d="M307 101v144m36-144v144m36-144v144m-108-108h144m-144 36h144m-144 36h144"/>
+    </g>
+    <path d="M312 160l29-26 38 20-11 35-31 21-30-23Z" fill="#2238b5" opacity=".78"/>
+    <path d="m528 171 23 25 46-52" stroke="#0c6d6d" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M217 173h34m-11-10 11 10-11 10m195-10h34m-11-10 11 10-11 10" fill="none" stroke="#3447a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-size="18" text-anchor="middle" fill="#47536f">
+      <text x="125" y="286">01</text><text x="343" y="286">02</text><text x="561" y="286">03</text>
+    </g>
+  </g>
+</svg>

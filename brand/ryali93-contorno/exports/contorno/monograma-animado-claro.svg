@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" class="ry-logo" data-look="claro"><title>ryali93 · Contorno</title><style>
+.ry-logo { color: #18128F; }
+.ry-logo .ry-detail { fill: #BFCBDF; }
+.ry-logo[data-look="oscuro"] { color: #F7F9FF; }
+.ry-logo[data-look="oscuro"] .ry-detail { fill: #F7F9FF; }
+.ry-logo[data-look="oscuro"] .ry-corner { display: none; }
+@media (prefers-color-scheme: dark) {
+  .ry-logo[data-look="auto"] { color: #F7F9FF; }
+  .ry-logo[data-look="auto"] .ry-detail { fill: #F7F9FF; }
+  .ry-logo[data-look="auto"] .ry-corner { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ry-logo .ry-frame { stroke-dasharray: 1; animation: ry-trace 820ms cubic-bezier(.22,.67,.32,1) both; }
+  .ry-logo .ry-mark { animation: ry-enter 540ms ease-out 145ms both; }
+  
+    .ry-logo .ry-tail-motion { animation: ry-tail-slide 380ms cubic-bezier(.2,.7,.32,1) 365ms both; }
+    .ry-logo .ry-corner { transform-box: fill-box; transform-origin: center; animation: ry-corner-set 330ms cubic-bezier(.22,.71,.32,1) 650ms both; }
+    .ry-logo .ry-key { animation: ry-key 72ms ease-out var(--ry-delay) both; }
+    .ry-logo .ry-caret { animation: ry-caret 1140ms steps(1,end) 415ms forwards; }
+    @keyframes ry-key { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ry-tail-slide { from { opacity: 0; transform: translate(-5px, 1px); } to { opacity: 1; transform: translate(0, 0); } }
+    @keyframes ry-corner-set { from { opacity: 0; transform: translate(2px, -2px) scale(.62); } to { opacity: 1; transform: translate(0, 0) scale(1); } }
+    @keyframes ry-caret {
+      0% { opacity: .82; transform: translateX(1px); }
+      5.702% { opacity: .82; transform: translateX(20.05px); }
+18.421% { opacity: .82; transform: translateX(40.68px); }
+32.895% { opacity: .82; transform: translateX(63.36px); }
+44.298% { opacity: .82; transform: translateX(75.79px); }
+53.947% { opacity: .82; transform: translateX(86.53px); }
+67.544% { opacity: .82; transform: translateX(107.25px); }
+80.263% { opacity: .82; transform: translateX(127.86px); }
+      100% { opacity: 0; transform: translateX(128.86px); }
+    }
+  
+  @keyframes ry-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes ry-enter { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
+}</style><path class="ry-frame" d="M60 21V60H4V5H46" pathLength="1" stroke="currentColor" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter" fill="none"/><g class="ry-mark"><g transform="translate(8 7) scale(.78)"><path class="" fill="currentColor" d="M12 13H22L20.7 17.9C24.7 14.1 29.6 12.2 35 13.2L39.3 32L49.8 13H60L43.7 43C39.1 51.5 31.7 55.5 22 55.4L24.1 46.7Q32.8 46.2 35.6 40L29.4 22.2Q21.7 23 18 32L13.7 42H3Z"/></g></g><g transform="translate(8 7) scale(.78)"><g class="ry-tail-motion"><path class="ry-detail" fill="#BFCBDF" d="M6 46.7H20L17.7 55.4H3Z"/></g></g><path class="ry-detail ry-corner" fill="#BFCBDF" d="M52 5H60V12H52Z"/></svg>

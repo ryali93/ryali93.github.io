@@ -2,9 +2,8 @@ export const profile = {
   name: "Roy Yali Samaniego",
   title: "Investigador en geoinformática y ciencia de datos espaciales",
   location: "Perú / España",
+  locationEn: "Peru / Spain",
   email: "ryali93@gmail.com",
-  logo: "assets/ryali93-wordmark.svg",
-  logoAlt: "ryali93",
   summary:
     "Trabajo con datos geoespaciales, observación de la Tierra, programación, fotogrametría e inteligencia artificial aplicada. Me interesa desarrollar métodos reproducibles y herramientas abiertas para estudiar procesos ambientales, territoriales y urbanos.",
   links: [
@@ -23,11 +22,10 @@ export const profile = {
 
 export const navigation = [
   { label: { es: "Inicio", en: "Home" }, href: "#about" },
-  { label: { es: "Publicaciones", en: "Publications" }, href: "#/publications" },
-  { label: { es: "Experiencia", en: "Experience" }, href: "#geocv" },
-  { label: { es: "Proyectos", en: "Projects" }, href: "#projects" },
   { label: { es: "Blog", en: "Blog" }, href: "#/blog" },
-  { label: { es: "Personal", en: "Personal" }, href: "#/personal" }
+  { label: { es: "Publicaciones", en: "Publications" }, href: "#/publications" },
+  { label: { es: "Docencia", en: "Teaching" }, href: "#/teaching" },
+  { label: { es: "CV", en: "CV" }, href: "#/cv" }
 ];
 
 export const mapStyleUrl = "https://tiles.openfreemap.org/styles/liberty";
@@ -75,7 +73,7 @@ export const copy = {
       geocv: {
         kicker: "Trayectoria",
         title: "Trayectoria y experiencia",
-        copy: "Mapa y detalle de experiencias. Cada punto conecta lugar, institución, métodos, evidencias y líneas de trabajo."
+        copy: "Investigación, desarrollo y docencia en Perú y España, con aportaciones y recursos asociados a cada institución."
       },
       experience: {
         kicker: "Experiencia",
@@ -180,7 +178,7 @@ export const copy = {
       geocv: {
         kicker: "Trajectory",
         title: "Trajectory and experience",
-        copy: "Map and experience details. Each point connects place, institution, methods, evidence and lines of work."
+        copy: "Research, development and teaching in Peru and Spain, with contributions and resources associated with each institution."
       },
       experience: {
         kicker: "Experience",
@@ -247,21 +245,26 @@ export const copy = {
 
 export const education = [
   {
+    id: "doctoral",
+    organization: "USAL / TIDOP",
     period: "2024-actualidad",
-    degree: "Doctorado / agenda doctoral en geotecnologías aplicadas",
-    degreeEn: "Doctoral research / applied geotechnologies agenda",
+    periodEn: "2024–present",
+    degree: "Doctorado en Geotecnologías Aplicadas · en curso",
+    degreeEn: "PhD in Applied Geotechnologies · in progress",
     institution: "Universidad de Salamanca / TIDOP Research Group",
     institutionEn: "University of Salamanca / TIDOP Research Group",
-    place: "Avila, España",
+    place: "Ávila, España",
     focus: "Geoinformática, fotogrametría, NeRF, Gaussian Splatting, teledetección e IA aplicada en proyectos nacionales y europeos.",
     focusEn: "Geoinformatics, photogrammetry, NeRF, Gaussian Splatting, remote sensing and applied AI in national and European projects.",
     tags: ["PhD(c)", "TIDOP", "IA aplicada", "fotogrametría", "proyectos europeos"],
     tagsEn: ["PhD(c)", "TIDOP", "applied AI", "photogrammetry", "European projects"]
   },
   {
-    period: "Maestría",
-    degree: "MSc / Informática y ciencias de la computación",
-    degreeEn: "MSc / Computer science and informatics",
+    id: "masters",
+    organization: "PUCP",
+    period: "2020–2023",
+    degree: "Máster en Informática",
+    degreeEn: "MSc in Computer Science",
     institution: "Pontificia Universidad Católica del Perú (PUCP)",
     institutionEn: "Pontificia Universidad Católica del Perú (PUCP)",
     place: "Perú",
@@ -271,9 +274,11 @@ export const education = [
     tagsEn: ["programming", "models", "software", "data"]
   },
   {
-    period: "Pregrado",
+    id: "undergraduate",
+    organization: "UNMSM",
+    period: "2010–2015",
     degree: "Ingeniería Geográfica",
-    degreeEn: "BSc / Geographic Engineering",
+    degreeEn: "Geographical Engineering",
     institution: "Universidad Nacional Mayor de San Marcos (UNMSM)",
     institutionEn: "Universidad Nacional Mayor de San Marcos (UNMSM)",
     place: "Lima, Perú",
@@ -438,12 +443,12 @@ export const geocvActivities = [
     short: "Flujos de segmentación rural, control espacial y bases geográficas.",
     shortEn: "Rural segmentation workflows, spatial quality control and geographic databases.",
     contributions: [
-      "Automatización de tareas cartográficas y control de consistencia geográfica.",
-      "Soporte a procesos censales mediante bases espaciales y procedimientos reproducibles."
+      "Desarrollo de flujos Python para producir alrededor de 10.000 mapas censales al día para los Censos Nacionales 2017.",
+      "Modelado de datos espaciales, consultas SQL sobre más de 15 millones de registros y algoritmos de segmentación rural."
     ],
     contributionsEn: [
-      "Automated cartographic tasks and geographic consistency controls.",
-      "Supported census processes through spatial databases and reproducible procedures."
+      "Developed Python workflows producing approximately 10,000 census maps per day for the 2017 National Census.",
+      "Designed spatial data models, SQL queries over more than 15 million records and rural segmentation algorithms."
     ],
     stack: ["automatización GIS", "cartografía censal", "bases espaciales"],
     evidence: [{ label: "INEI", href: "https://www.gob.pe/inei" }],
@@ -473,7 +478,11 @@ export const geocvActivities = [
       "Integrated Python, R, GEE, PostgreSQL and GeoServer into institutional workflows."
     ],
     stack: ["GeoServer", "PostgreSQL", "GEE", "Python", "R"],
-    evidence: [{ label: "SENAMHI", href: "https://www.gob.pe/senamhi" }],
+    evidence: [
+      { label: "SENAMHI", href: "https://www.gob.pe/senamhi" },
+      { label: "IDF", href: "https://idesep.senamhi.gob.pe/dhi-idf/" },
+      { label: "Balance hídrico", labelEn: "Water balance", href: "https://idesep.senamhi.gob.pe/balance-hidrico/" }
+    ],
     repositories: [],
     images: [],
     awards: []
@@ -531,7 +540,7 @@ export const geocvActivities = [
     ],
     stack: ["Python", "R", "docencia", "análisis espacial"],
     evidence: [{ label: "UNMSM", href: "https://www.unmsm.edu.pe/" }],
-    repositories: [],
+    repositories: [{ label: "UNMSM_programacion", href: "https://github.com/ryali93/UNMSM_programacion" }],
     images: [],
     awards: []
   },
@@ -541,6 +550,7 @@ export const geocvActivities = [
     organization: "SERNANP",
     period: "2020-2022",
     place: "Amazonía peruana",
+    placeEn: "Peruvian Amazon",
     coordinates: [-12.094196362472807, -77.01570230396474],
     zoom: 5.6,
     logo: { initials: "SNP", label: "SERNANP", tone: "green" },
@@ -571,6 +581,7 @@ export const geocvActivities = [
     organization: "r-spatial",
     period: "2020",
     place: "Comunidad open-source",
+    placeEn: "Open-source community",
     coordinates: [-12.0464, -77.0428],
     zoom: 2.3,
     logo: { initials: "R", label: "r-spatial", tone: "rose" },
@@ -601,6 +612,7 @@ export const geocvActivities = [
     organization: "CloudSEN12",
     period: "2022",
     place: "Dataset global",
+    placeEn: "Global dataset",
     coordinates: [39.51703094183662, -0.423162888644089],
     zoom: 1.55,
     logo: { initials: "C12", label: "CloudSEN12", tone: "cyan" },
@@ -629,8 +641,9 @@ export const geocvActivities = [
     id: "usal-tidop",
     layer: "research",
     organization: "USAL / TIDOP",
-    period: "2022-actualidad",
-    place: "Salamanca, España",
+    period: "2022–2026",
+    place: "Ávila, España",
+    placeEn: "Ávila, Spain",
     coordinates: [40.65153614126584, -4.679166153005466],
     zoom: 8.8,
     logo: { initials: "UT", label: "USAL / TIDOP", tone: "violet" },
@@ -639,17 +652,21 @@ export const geocvActivities = [
     short: "Proyectos de investigación, observación de la Tierra, WebGIS, fotogrametría y visión 3D.",
     shortEn: "Research projects in Earth observation, WebGIS, photogrammetry and 3D vision.",
     contributions: [
-      "Desarrollo de flujos de investigación que conectan datos, modelos, prototipos y publicación científica.",
-      "Trabajo en líneas de observación de la Tierra, IA, WebGIS, fotogrametría y reconstrucción 3D."
+      "RoadEye: desarrollo WebGIS para monitorizar infraestructuras e integrar resultados de imágenes Sentinel-2.",
+      "Suma-Forestal: herramientas Python y R para monitoreo forestal, biomasa y carbono orgánico del suelo.",
+      "CHAMELEON: cubos de datos espaciales e integración de APIs de Google Earth Engine, Sentinel Hub y Planet."
     ],
     contributionsEn: [
-      "Developed research workflows connecting data, models, prototypes and scientific publication.",
-      "Worked across EO, AI, WebGIS, photogrammetry and 3D reconstruction lines."
+      "RoadEye: developed WebGIS for infrastructure monitoring and integration of Sentinel-2 image-processing results.",
+      "Suma-Forestal: built Python and R tools for forest monitoring, biomass and soil organic carbon.",
+      "CHAMELEON: developed spatial data cubes and API integrations with Google Earth Engine, Sentinel Hub and Planet."
     ],
     stack: ["IA aplicada", "WebGIS", "SfM", "NeRF", "Gaussian Splatting"],
     evidence: [
       { label: "USAL", href: "https://www.usal.es/" },
-      { label: "TIDOP", href: "https://tidop.usal.es/" }
+      { label: "TIDOP", href: "https://tidop.usal.es/" },
+      { label: "RoadEye", href: "http://roadeye.tidop.es/" },
+      { label: "CHAMELEON", href: "https://chameleon-heu.eu/" }
     ],
     repositories: [],
     images: [],
@@ -659,36 +676,91 @@ export const geocvActivities = [
     id: "upch",
     layer: "teaching",
     organization: "UPCH",
-    period: "2024-actualidad",
+    period: "2024–actualidad",
+    periodEn: "2024–present",
     place: "Lima, Perú",
     coordinates: [-12.023689914422697, -77.05677229216171],
     zoom: 10.7,
     logo: { initials: "UP", label: "UPCH", tone: "amber" },
-    title: "Docencia avanzada",
-    titleEn: "Advanced teaching",
+    title: "Profesor visitante · Ingeniería Informática y Ambiental",
+    titleEn: "Visiting lecturer · Computer and Environmental Engineering",
     short: "Geotecnologías aplicadas, programación, IA y flujos reproducibles.",
     shortEn: "Applied geotechnologies, programming, AI and reproducible workflows.",
     contributions: [
-      "Formación avanzada en programación, datos espaciales e investigación aplicada."
+      "Docencia en Programación Avanzada, Desarrollo de Tesis y Procesamiento del Lenguaje Natural para Ingeniería Informática e Ingeniería Ambiental."
     ],
     contributionsEn: [
-      "Advanced training in programming, spatial data and applied research."
+      "Taught Advanced Programming, Thesis Development and Natural Language Processing for Computer and Environmental Engineering students."
     ],
     stack: ["Docencia", "programación", "tesis"],
     evidence: [{ label: "UPCH", href: "https://www.cayetano.edu.pe/" }],
     repositories: [],
     images: [],
     awards: []
+  },
+  {
+    id: "serfor-ai",
+    layer: "public",
+    organization: "SERFOR",
+    period: "05/2025–09/2025",
+    place: "Lima, Perú · remoto",
+    placeEn: "Lima, Peru · remote",
+    locationNote: "Ubicación de referencia: Lima. Consultoría realizada de forma remota.",
+    locationNoteEn: "Reference location: Lima. Consultancy carried out remotely.",
+    coordinates: [-12.0464, -77.0428],
+    zoom: 5.5,
+    logo: { initials: "SF", label: "SERFOR", tone: "green" },
+    title: "Consultoría en IA y teledetección forestal",
+    titleEn: "AI and forest remote sensing consultancy",
+    contributions: [
+      "Evaluación del uso potencial de IA en monitoreo forestal dentro de un programa que abarcaba nueve departamentos.",
+      "Prototipo funcional de machine learning y deep learning para detectar perturbación y recuperación del bosque con imágenes satelitales."
+    ],
+    contributionsEn: [
+      "Assessed the potential use of AI in forest monitoring within a programme covering nine departments.",
+      "Built a functional machine learning and deep learning prototype to detect forest disturbance and recovery in satellite imagery."
+    ],
+    stack: ["Python", "Machine learning", "Deep learning", "Sentinel-2"],
+    evidence: [{ label: "SERFOR", href: "https://www.gob.pe/serfor" }],
+    repositories: [], images: [], awards: []
+  },
+  {
+    id: "sernanp-baseline",
+    layer: "public",
+    organization: "SERNANP",
+    period: "10/2025–12/2025",
+    place: "Lima, Perú · remoto",
+    placeEn: "Lima, Peru · remote",
+    locationNote: "Ubicación institucional de referencia; consultoría remota.",
+    locationNoteEn: "Institutional reference location; remote consultancy.",
+    coordinates: [-12.094196362472807, -77.01570230396474],
+    zoom: 5.6,
+    logo: { initials: "SNP", label: "SERNANP", tone: "green" },
+    title: "Línea base de cobertura terrestre en áreas protegidas",
+    titleEn: "Land-cover baseline for protected areas",
+    contributions: [
+      "Elaboración de la línea base de cobertura terrestre para 13 áreas naturales protegidas y sus zonas de amortiguamiento.",
+      "Sistematización de MapBiomas y WorldCover; entrega de productos raster y vectoriales, scripts reproducibles y documentación de validación."
+    ],
+    contributionsEn: [
+      "Produced the land-cover baseline for 13 protected natural areas and their buffer zones.",
+      "Consolidated MapBiomas and WorldCover reference data, delivering raster and vector products, reproducible scripts and validation documentation."
+    ],
+    stack: ["MapBiomas", "WorldCover", "Python", "GIS"],
+    evidence: [{ label: "SERNANP", href: "https://www.gob.pe/sernanp" }],
+    repositories: [], images: [], awards: []
   }
 ];
 
 export const projects = [
   {
+    id: "cloudsen12",
+    category: "research",
     title: "CloudSEN12",
     type: "Dataset · EO · IA aplicada",
     typeEn: "Dataset · EO · applied AI",
     year: "2022",
-    image: "assets/projects/cloudsen12.gif",
+    image: "assets/projects/cloudsen12.webp",
     summary: "Dataset global para comprensión semántica de nubes y sombras en Sentinel-2.",
     summaryEn: "Global dataset for semantic understanding of clouds and cloud shadows in Sentinel-2 imagery.",
     note: "Investigación reproducible, datos abiertos y evaluación de modelos para teledetección.",
@@ -699,11 +771,13 @@ export const projects = [
     ]
   },
   {
-    title: "RGEE",
+    id: "rgee",
+    category: "software",
+    title: "rgee",
     type: "Software científico · R · GEE",
     typeEn: "Scientific software · R · GEE",
     year: "2021",
-    image: "assets/projects/rgee.png",
+    image: "assets/projects/rgee.webp",
     summary: "Interfaz de R para Google Earth Engine orientada a flujos reproducibles de observación de la Tierra.",
     summaryEn: "R interface for Google Earth Engine focused on reproducible Earth observation workflows.",
     note: "Ciencia abierta, comunidad y programación geoespacial aplicada.",
@@ -714,11 +788,14 @@ export const projects = [
     ]
   },
   {
+    id: "deforestation-dashboard",
+    category: "software",
     title: "Deforestation dashboard",
+    titleEs: "Panel de monitoreo de deforestación",
     type: "Conservación · ArcGIS · teledetección",
     typeEn: "Conservation · ArcGIS · remote sensing",
     year: "2022",
-    image: "assets/projects/deforestation.png",
+    image: "assets/projects/deforestation.webp",
     summary: "Dashboard para monitoreo de deforestación y apoyo a decisiones de conservación.",
     summaryEn: "Dashboard for deforestation monitoring and conservation decision support.",
     note: "Aplicación institucional de teledetección, datos espaciales y comunicación técnica.",
@@ -729,11 +806,13 @@ export const projects = [
     ]
   },
   {
+    id: "law-game",
+    category: "research",
     title: "LAW-GAME",
     type: "Proyecto europeo · C# · fotogrametría",
     typeEn: "European project · C# · photogrammetry",
     year: "2023-actualidad",
-    image: "assets/projects/lawgame.jpg",
+    image: "assets/projects/lawgame.webp",
     summary: "Participación en proyecto europeo vinculado a fotogrametría, reconstrucción 3D y entornos interactivos.",
     summaryEn: "Participation in a European project connected to photogrammetry, 3D reconstruction and interactive environments.",
     note: "Línea de trabajo en USAL/TIDOP con software, datos 3D y colaboración internacional.",
@@ -744,11 +823,13 @@ export const projects = [
     ]
   },
   {
+    id: "chameleon",
+    category: "research",
     title: "CHAMELEON",
     type: "Proyecto europeo · Python · teledetección",
     typeEn: "European project · Python · remote sensing",
     year: "2023-actualidad",
-    image: "assets/projects/chameleon.png",
+    image: "assets/projects/chameleon.webp",
     summary: "Proyecto europeo relacionado con teledetección, análisis geoespacial y procesamiento reproducible.",
     summaryEn: "European project connected to remote sensing, geospatial analysis and reproducible processing.",
     note: "Experiencia internacional en equipos interdisciplinarios y flujos técnicos aplicados.",
@@ -759,26 +840,32 @@ export const projects = [
     ]
   },
   {
+    id: "rural-segmentation",
+    category: "software",
     title: "Rural Segmentation",
+    titleEs: "Segmentación rural",
     type: "Cartografía censal · Python · SQL",
     typeEn: "Census cartography · Python · SQL",
     year: "2017",
-    image: "assets/projects/rural-segment.png",
+    image: "assets/projects/rural-segment.webp",
     summary: "Automatización de áreas de empadronamiento, croquis, listados y control de calidad para segmentación rural.",
     summaryEn: "Automation of enumeration areas, sketches, listings and quality control for rural segmentation.",
-    note: "Caso fuerte de ingeniería de datos espaciales aplicada a procesos censales nacionales.",
-    noteEn: "Strong spatial data engineering case applied to national census processes.",
+    note: "Flujo de generación de materiales cartográficos y control de calidad para el censo nacional.",
+    noteEn: "Workflow for producing cartographic materials and running quality checks for the national census.",
     links: [
       { label: "Repositorio", href: "https://github.com/ryali93/SegmRural" },
       { label: "INEI", href: "https://www.gob.pe/inei" }
     ]
   },
   {
+    id: "water-balance",
+    category: "software",
     title: "Water Balance",
+    titleEs: "Balance hídrico",
     type: "WebGIS · Angular · hidrología",
     typeEn: "WebGIS · Angular · hydrology",
     year: "2021",
-    image: "assets/projects/water-balance.png",
+    image: "assets/projects/water-balance.webp",
     summary: "Aplicación WebGIS para consulta y análisis de balance hídrico.",
     summaryEn: "WebGIS application for water balance query and analysis.",
     note: "Trabajo de infraestructura geoespacial e hidrología aplicada.",
@@ -789,11 +876,14 @@ export const projects = [
     ]
   },
   {
-    title: "Sediment Yield / Thesis",
+    id: "sediment-yield",
+    category: "research",
+    title: "Sediment yield",
+    titleEs: "Aporte de sedimentos",
     type: "RUSLE · SDR · R · GEE",
     typeEn: "RUSLE · SDR · R · GEE",
     year: "2016-2018",
-    image: "assets/projects/thesis-degree.jpg",
+    image: "assets/projects/thesis-degree.webp",
     summary: "Modelo de erosión RUSLE y coeficiente SDR para estimar volumen muerto de reservorios.",
     summaryEn: "RUSLE erosion model and SDR coefficient to estimate dead storage volume in reservoirs.",
     note: "Tesis y línea temprana de modelamiento hidrológico con SIG y datos satelitales.",
@@ -806,6 +896,40 @@ export const projects = [
 ];
 
 export const publications = [
+  {
+    venue: "Intelligent Monitoring of Transport Infrastructure · Elsevier · pp. 223–258",
+    year: "2026",
+    title: "Very high resolution satellite and artificial intelligence developments for change detection in infrastructure",
+    authors: "Roy Yali-Samaniego, Jair Flores-Farfan, Diego González-Aguilera, Diego Guerrero-Sevilla, Susana Lagüela, Adolfo Molada-Tebar",
+    href: "https://shop.elsevier.com/books/intelligent-monitoring-of-transport-infrastructure/solla-carracelas/978-0-443-27696-5",
+    doi: "10.1016/B978-0-443-27696-5.00020-2",
+    noteSlug: "vhr-cambio-infraestructura",
+    kind: "Capítulo de libro · capítulo 8", kindEn: "Book chapter · chapter 8",
+    signal: "imágenes de alta resolución · IA · infraestructuras",
+    signalEn: "very high resolution imagery · AI · infrastructure"
+  },
+  {
+    venue: "Intelligent Monitoring of Transport Infrastructure · Elsevier · pp. 579–615",
+    year: "2026",
+    title: "Advanced InSAR techniques for the monitoring of critical infrastructure: gas pipelines and road transport",
+    authors: "Roy Yali-Samaniego, Adolfo Molada-Tebar, Alberto Morcillo-Sanz, Juan Ramon Charco-Toboso, Susana Lagüela, Josué Casado-Rabasco, Diego González-Aguilera",
+    href: "https://shop.elsevier.com/books/intelligent-monitoring-of-transport-infrastructure/solla-carracelas/978-0-443-27696-5",
+    doi: "10.1016/B978-0-443-27696-5.00016-0",
+    noteSlug: "insar-infraestructura",
+    kind: "Capítulo de libro · capítulo 22", kindEn: "Book chapter · chapter 22",
+    signal: "InSAR · monitorización · infraestructuras críticas",
+    signalEn: "InSAR · monitoring · critical infrastructure"
+  },
+  {
+    venue: "The Photogrammetric Record, 41(195), e70059",
+    year: "2026",
+    title: "Integrating Photogrammetric Network Design and Quality Assessment in Virtual Forensic-Inspired Environments: Development and Validation in Unity",
+    authors: "A. Ospina, Roy Yali, et al.",
+    href: "https://doi.org/10.1111/phor.70059",
+    kind: "Artículo", kindEn: "Article",
+    signal: "fotogrametría · entornos virtuales · control de calidad",
+    signalEn: "photogrammetry · virtual environments · quality assessment"
+  },
   {
     venue: "Satellite Remote Sensing for Forest and Environmental Monitoring",
     year: "2026",
@@ -862,15 +986,26 @@ export const publications = [
     signalEn: "UAS · photogrammetry · wildfires"
   },
   {
-    venue: "NeurIPS 2023 · LatinX in AI",
+    venue: "NeurIPS 2023 · Latinx in AI",
     year: "2023",
     title: "Assessment of Semantic Segmentation Models for Landslide Monitoring Using Satellite Imagery in Peruvian Andes",
     authors: "Roy Yali, Pablo Fonseca, César A. Beltrán Castañón",
-    href: "https://nips.cc/virtual/2023/80091",
-    kind: "Workshop paper",
-    kindEn: "Workshop paper",
+    href: "https://neurips.cc/virtual/2023/80091",
+    noteSlug: "deslizamientos-andes-l4s-pe",
+    kind: "Póster · evento de afinidad",
+    kindEn: "Affinity event poster",
     signal: "segmentación semántica · deslizamientos · Andes peruanos",
     signalEn: "semantic segmentation · landslides · Peruvian Andes"
+  },
+  {
+    venue: "IGARSS 2023 · IEEE International Geoscience and Remote Sensing Symposium, pp. 892–895",
+    year: "2023",
+    title: "Lessons Learned From Cloudsen12 Dataset: Identifying Incorrect Annotations in Cloud Semantic Segmentation Datasets",
+    authors: "C. Aybar, Roy Yali, et al.",
+    href: "https://doi.org/10.1109/IGARSS52108.2023.10282381",
+    kind: "Artículo de congreso", kindEn: "Conference paper",
+    signal: "segmentación semántica · calidad de anotaciones",
+    signalEn: "semantic segmentation · annotation quality"
   },
   {
     venue: "Scientific Data",
@@ -895,6 +1030,16 @@ export const publications = [
     signalEn: "data mining · hydropower · territorial analysis"
   },
   {
+    venue: "Sociedad Geológica del Perú",
+    year: "2021",
+    title: "Base de datos para mapas geológicos digitales usando el Sistema GIS: Cuenca Madre de Dios",
+    authors: "Claudia Fabian, Roy Yali, et al.",
+    href: "https://hdl.handle.net/20.500.12544/4204",
+    kind: "Contribución técnica", kindEn: "Technical contribution",
+    signal: "bases de datos · cartografía geológica",
+    signalEn: "databases · geological mapping"
+  },
+  {
     venue: "Journal of Open Source Software",
     year: "2020",
     title: "rgee: An R package for interacting with Google Earth Engine",
@@ -904,11 +1049,31 @@ export const publications = [
     kindEn: "Software paper",
     signal: "software científico · R · Google Earth Engine",
     signalEn: "scientific software · R · Google Earth Engine"
+  },
+  {
+    venue: "SENAMHI, pp. 43–50",
+    year: "2020",
+    title: "Propuesta Metodológica: Optimización de la red hidrológica en el Perú",
+    authors: "Roy Yali",
+    href: "https://www.senamhi.gob.pe/load/file/01401SENAM-90.pdf",
+    kind: "Publicación técnica", kindEn: "Technical publication",
+    signal: "hidrología · diseño de redes",
+    signalEn: "hydrology · network design"
+  },
+  {
+    venue: "Universidad Nacional Mayor de San Marcos",
+    year: "2018",
+    title: "Modelo de erosión RUSLE y coeficiente de aporte de sedimentos (SDR) para la estimación del volumen muerto de reservorios, caso de estudio: reservorio Gallito Ciego",
+    authors: "Roy Yali",
+    href: "https://hdl.handle.net/20.500.12672/10078",
+    kind: "Tesis", kindEn: "Thesis",
+    signal: "RUSLE · SDR · sedimentación",
+    signalEn: "RUSLE · SDR · sediment yield"
   }
 ];
 
 export const personalProfile = {
-  photo: "assets/profile-photo.jpg",
+  photo: "assets/profile-photo.webp",
   intro: {
     es: "Me interesan los recorridos lentos, observar cómo cambia un paisaje y los proyectos que mezclan curiosidad, técnica y atención al lugar. Entre mapas, fotografía, código y objetos construidos, encuentro otras maneras de entender el territorio y contar lo que veo.",
     en: "I enjoy slow journeys, observing how landscapes change, and projects that combine curiosity, technique and attention to place. Through maps, photography, code and physical objects, I find other ways to understand territory and communicate what I see."
@@ -1019,6 +1184,12 @@ export function toGeoJson(activities = geocvActivities) {
       properties: {
         id: activity.id,
         layer: activity.layer,
+        location_kind: activity.location?.kind ?? "institution",
+        location_es: activity.location?.label.es ?? activity.place,
+        location_en: activity.location?.label.en ?? activity.placeEn ?? activity.place,
+        location_source: activity.location?.source ?? null,
+        affiliation: activity.location?.affiliation ?? activity.organization,
+        marker_label: activity.shortName ?? activity.location?.affiliation ?? activity.organization,
         organization: activity.organization,
         period: activity.period,
         place: activity.place,

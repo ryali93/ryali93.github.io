@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" role="img" aria-labelledby="title desc">
+  <title id="title">ryali93 — opción Ledger</title>
+  <desc id="desc">Wordmark editorial y académico de ryali93</desc>
+  <g fill="none" fill-rule="evenodd">
+    <path d="M4 8H256M4 64H256" stroke="#171b1f" stroke-opacity=".42"/>
+    <text
+      x="8"
+      y="50"
+      fill="#171b1f"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="43"
+      font-weight="600"
+      letter-spacing=".2"
+    >ryali</text>
+    <circle cx="220" cy="36" r="22" stroke="#526777" stroke-width="1.5"/>
+    <text
+      x="205"
+      y="43"
+      fill="#171b1f"
+      font-family="'Source Code Pro', Consolas, monospace"
+      font-size="18"
+      font-weight="600"
+    >93</text>
+  </g>
+</svg>

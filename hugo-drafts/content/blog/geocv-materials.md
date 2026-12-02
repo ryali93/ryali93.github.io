@@ -1,4 +1,5 @@
 +++
+draft = true
 id = "geocv-note"
 slug = "geocv-trayectoria-georreferenciada"
 date = "2026-06-21"

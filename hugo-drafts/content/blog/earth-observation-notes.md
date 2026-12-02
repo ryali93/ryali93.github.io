@@ -1,4 +1,5 @@
 +++
+draft = true
 id = "reading-notes"
 slug = "lecturas-observacion-tierra"
 date = "2026-06-21"

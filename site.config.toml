@@ -10,10 +10,13 @@ blogPreview = false
 publications = true
 
 [pages]
+cv = true
 blog = false
+teaching = true
 personal = true
 
 [features]
+cvPrint = true
 languageToggle = true
 themeToggle = true
 contactButton = true
@@ -23,7 +26,18 @@ linkedinShare = true
 [defaults]
 language = "en"
 theme = "light"
+# contorno: ultramar, plata y tinta | folio: papel gris y pizarra
+# atlas, ink y oxide: paletas anteriores
+palette = "contorno"
 
 [content]
 blogSource = "hugo-drafts/content/blog"
 blogPreviewLimit = 3
+
+[discussion]
+enabled = true
+provider = "local"
+repo = "ryali93/ryali93.github.io"
+repoId = ""
+category = "Blog"
+categoryId = ""

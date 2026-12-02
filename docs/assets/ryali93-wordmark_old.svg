@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 68" role="img" aria-labelledby="title desc">
+  <title id="title">ryali93</title>
+  <desc id="desc">Wordmark editorial de ryali93</desc>
+  <g fill="none" fill-rule="evenodd">
+    <path d="M5 59.5H226" stroke="#53697b" stroke-opacity=".35"/>
+    <path d="M5 59.5H72" stroke="#26313a" stroke-width="2.2"/>
+    <text
+      x="4"
+      y="49"
+      fill="#20262c"
+      font-family="Georgia, 'Times New Roman', serif"
+      font-size="48"
+      font-style="italic"
+      font-weight="700"
+      letter-spacing="-3.1"
+    >ryali</text>
+    <g transform="translate(157 13)">
+      <rect width="69" height="39" rx="2" fill="#53697b"/>
+      <text
+        x="10"
+        y="27"
+        fill="#fff"
+        font-family="'Source Code Pro', Consolas, monospace"
+        font-size="22"
+        font-weight="700"
+        letter-spacing="1"
+      >93</text>
+      <circle cx="59" cy="9" r="2.5" fill="#fff" fill-opacity=".72"/>
+    </g>
+  </g>
+</svg>

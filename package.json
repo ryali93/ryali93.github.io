@@ -8,14 +8,25 @@
     "build": "vite build",
     "build:docs": "vite build --outDir docs",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "vite build"
+    "check": "npm run test && vite build && node scripts/verify-build.mjs && node scripts/smoke-build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
+    "@iarna/toml": "^2.2.5",
     "@vitejs/plugin-react": "^6.0.2",
+    "katex": "^0.19.1",
     "lucide-react": "^0.560.0",
-    "maplibre-gl": "^5.24.0",
+    "maplibre-gl": "^6.18.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "vite": "^8.0.16"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
   }
 }
